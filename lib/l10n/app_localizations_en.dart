@@ -482,4 +482,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyChoices => 'Privacy choices';
+
+  @override
+  String get termsOfUse => 'Terms of Use';
 }

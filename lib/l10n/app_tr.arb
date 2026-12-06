@@ -134,5 +134,6 @@
   "outOfSwipesAdUnavailable": "Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.",
   "outOfSwipesAdLimit": "Bugünkü reklam hakkını kullandın. Ücretsiz hakların gece yarısı yenilenir.",
   "adRewardEarned": "+{count} fotoğraf hakkı eklendi",
-  "settingsPrivacyChoices": "Gizlilik tercihleri"
+  "settingsPrivacyChoices": "Gizlilik tercihleri",
+  "termsOfUse": "Kullanım Koşulları"
 }

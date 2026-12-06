@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/extensions/context_x.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/widgets/grouped_section.dart';
@@ -40,7 +41,6 @@ class _SettingsSheet extends ConsumerWidget {
     final privacyChoices =
         ref.watch(privacyOptionsRequiredProvider).value ?? false;
     final items = [
-      (Icons.privacy_tip_outlined, l10n.settingsPrivacy),
       (Icons.star_outline_rounded, l10n.settingsRate),
       (Icons.mail_outline_rounded, l10n.settingsContact),
     ];
@@ -69,6 +69,14 @@ class _SettingsSheet extends ConsumerWidget {
                     title: l10n.settingsRestore,
                     onTap: () => _restore(context, ref),
                   ),
+                  GroupedRow(
+                    icon: Icons.privacy_tip_outlined,
+                    title: l10n.settingsPrivacy,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      context.openUrl(AppConfig.privacyPolicyUrl);
+                    },
+                  ),
                   if (privacyChoices)
                     GroupedRow(
                       icon: Icons.verified_user_outlined,
@@ -76,7 +84,7 @@ class _SettingsSheet extends ConsumerWidget {
                       onTap: () => _privacyChoices(context, ref),
                     ),
                   for (final (icon, label) in items)
-                    // TODO(phase-7): privacy policy, store rating and contact links.
+                    // TODO(phase-7): store rating and contact links.
                     GroupedRow(
                       icon: icon,
                       title: label,

@@ -445,4 +445,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsPrivacyChoices => 'Gizlilik tercihleri';
+
+  @override
+  String get termsOfUse => 'Kullanım Koşulları';
 }

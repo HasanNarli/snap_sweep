@@ -1,0 +1,3 @@
+/* Permission prompts shown by iOS. */
+"NSPhotoLibraryUsageDescription" = "SnapSweep, artık istemediğin fotoğrafları gözden geçirip silebilmen için fotoğraflarına erişmek istiyor. Fotoğrafların cihazından asla çıkmaz.";
+"NSUserTrackingUsageDescription" = "Seçimin yalnızca isteğe bağlı ödüllü reklamların sana ne kadar uygun olacağını etkiler. Fotoğrafların cihazından asla çıkmaz.";

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../theme/app_palette.dart';
@@ -18,6 +19,10 @@ extension ContextX on BuildContext {
     final split = text.lastIndexOf(' ');
     return (text.substring(0, split), text.substring(split + 1));
   }
+
+  // Opens a web page in an in-app browser sheet.
+  Future<void> openUrl(String url) =>
+      launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
 
   void showComingSoon() {
     ScaffoldMessenger.of(this)

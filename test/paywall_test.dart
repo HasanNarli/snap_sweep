@@ -37,6 +37,8 @@ void main() {
   testWidgets('shows both plans with store prices', (tester) async {
     await openPaywall(tester);
     expect(find.text('SnapSweep Pro'), findsOneWidget);
+    expect(find.text('Terms of Use'), findsOneWidget);
+    expect(find.text('Privacy policy'), findsOneWidget);
     expect(find.text('₺499,99'), findsOneWidget);
     expect(find.text('₺41,67 per month, billed yearly'), findsOneWidget);
     expect(find.text('₺999,99'), findsOneWidget);

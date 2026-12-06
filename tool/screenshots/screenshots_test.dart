@@ -1,5 +1,6 @@
 // Renders README screenshots from the real app with sample photos.
 // Run: flutter test tool/screenshots --update-goldens
+// Store renders add --dart-define values; see tool/store/README.md.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -14,8 +15,17 @@ import 'package:snap_sweep/l10n/app_localizations.dart';
 import '../../test/helpers.dart';
 
 const _photoNames = ['rocket', 'cat', 'galaxies', 'coffee', 'galaxies_zoom'];
-const _outDir = '../../docs/screenshots';
-final _iOS = TargetPlatformVariant.only(TargetPlatform.iOS);
+const _lang = String.fromEnvironment('SHOT_LANG', defaultValue: 'en');
+const _scale = int.fromEnvironment('SHOT_SCALE', defaultValue: 2);
+const _android = String.fromEnvironment('SHOT_DEVICE') == 'android';
+// Relative to this file.
+const _outDir = String.fromEnvironment(
+  'SHOT_OUT',
+  defaultValue: '../../docs/screenshots',
+);
+final _platform = TargetPlatformVariant.only(
+  _android ? TargetPlatform.android : TargetPlatform.iOS,
+);
 
 // Gallery backed by the bundled sample photos, cycled to fill a session.
 class _SampleGallery extends FakeGalleryService {
@@ -63,21 +73,39 @@ Future<void> _loadFonts() async {
       await (FontLoader(family)..addFont(Future.value(bytes))).load();
     }
     _statusFont = 'SF Pro';
+  } else {
+    // Off a Mac, stand in Inter for the system font so text keeps its width.
+    for (final family in [
+      'SF Pro',
+      'CupertinoSystemText',
+      'CupertinoSystemDisplay',
+    ]) {
+      final loader = FontLoader(family);
+      for (final weight in ['Light', 'Regular', 'Medium', 'SemiBold', 'Bold']) {
+        loader.addFont(rootBundle.load('assets/fonts/Inter-$weight.ttf'));
+      }
+      await loader.load();
+    }
   }
   final icons = FontLoader('MaterialIcons')
     ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
   await icons.load();
 }
 
-// Logical iPhone 15 screen and the drawn device around it.
-const _screen = Size(393, 852);
+// Logical iPhone 15 (or Pixel) screen and the drawn device around it.
+const _screen = _android ? Size(412, 915) : Size(393, 852);
+const _insets = _android
+    ? EdgeInsets.only(top: 36, bottom: 24)
+    : EdgeInsets.only(top: 59, bottom: 34);
 const _bezel = 12.0;
 const _margin = 8.0;
 const _screenRadius = 55.0;
-final _canvas = Size(
-  _screen.width + 2 * (_bezel + _margin),
-  _screen.height + 2 * (_bezel + _margin),
-);
+final _canvas = _android
+    ? _screen
+    : Size(
+        _screen.width + 2 * (_bezel + _margin),
+        _screen.height + 2 * (_bezel + _margin),
+      );
 
 // Drawn iPhone: body, side buttons, Dynamic Island, status bar, home bar.
 class _Phone extends StatelessWidget {
@@ -90,6 +118,18 @@ class _Phone extends StatelessWidget {
   Widget build(BuildContext context) {
     const body = Color(0xFF2A2A2D);
     final ink = dark ? const Color(0xFFF2EFE9) : const Color(0xFF1A1A1A);
+    // Play Store shots: bare screen with an Android status bar.
+    if (_android) {
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: Stack(
+          children: [
+            Positioned.fill(child: child),
+            _AndroidStatusBar(color: ink),
+          ],
+        ),
+      );
+    }
     Widget button(double top, double height, {required bool left}) =>
         Positioned(
           top: _margin + top,
@@ -168,6 +208,41 @@ class _Phone extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AndroidStatusBar extends StatelessWidget {
+  const _AndroidStatusBar({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: _insets.top,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        child: Row(
+          children: [
+            Text(
+              '9:41',
+              style: TextStyle(
+                fontFamily: 'Inter',
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: color,
+              ),
+            ),
+            const Spacer(),
+            Icon(Icons.wifi_rounded, size: 16, color: color),
+            const SizedBox(width: 4),
+            Icon(Icons.signal_cellular_alt_rounded, size: 16, color: color),
+            const SizedBox(width: 4),
+            Icon(Icons.battery_full_rounded, size: 16, color: color),
+          ],
+        ),
       ),
     );
   }
@@ -309,7 +384,7 @@ void main() {
     'quota_used': 6,
   };
 
-  final l10n = lookupAppLocalizations(const Locale('en'));
+  final l10n = lookupAppLocalizations(const Locale(_lang));
 
   Future<void> swipe(WidgetTester tester, List<bool> deletes) async {
     await tester.tap(find.text(l10n.homeStartCleaning));
@@ -328,11 +403,11 @@ void main() {
     Map<String, Object> prefs = const {},
   }) async {
     tester.view
-      ..physicalSize = _canvas * 2
-      ..devicePixelRatio = 2;
+      ..physicalSize = _canvas * _scale.toDouble()
+      ..devicePixelRatio = _scale.toDouble();
     tester.platformDispatcher
-      ..localesTestValue = const [Locale('en')]
-      ..localeTestValue = const Locale('en');
+      ..localesTestValue = const [Locale(_lang)]
+      ..localeTestValue = const Locale(_lang);
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
 
@@ -348,9 +423,9 @@ void main() {
           child: MediaQuery(
             data: MediaQueryData(
               size: _screen,
-              devicePixelRatio: 2,
-              padding: const EdgeInsets.only(top: 59, bottom: 34),
-              viewPadding: const EdgeInsets.only(top: 59, bottom: 34),
+              devicePixelRatio: _scale.toDouble(),
+              padding: _insets,
+              viewPadding: _insets,
               platformBrightness: dark ? Brightness.dark : Brightness.light,
             ),
             child: ProviderScope(
@@ -367,13 +442,13 @@ void main() {
   testWidgets('home', (tester) async {
     await boot(tester, dark: false, prefs: homePrefs);
     await _shoot(tester, 'home');
-  }, variant: _iOS);
+  }, variant: _platform);
 
   testWidgets('swipe', (tester) async {
     await boot(tester, dark: true);
     await swipe(tester, [true, false, true, true, false, true, false]);
     await _shoot(tester, 'swipe');
-  }, variant: _iOS);
+  }, variant: _platform);
 
   testWidgets('paywall', (tester) async {
     await boot(tester, dark: false);
@@ -381,7 +456,7 @@ void main() {
     await tester.tap(find.text(l10n.upgrade));
     await _settle(tester);
     await _shoot(tester, 'paywall');
-  }, variant: _iOS);
+  }, variant: _platform);
 
   testWidgets('review', (tester) async {
     await boot(tester, dark: false);
@@ -389,7 +464,7 @@ void main() {
     await tester.tap(find.text(l10n.swipeFinish));
     await _settle(tester);
     await _shoot(tester, 'review');
-  }, variant: _iOS);
+  }, variant: _platform);
 }
 
 // Lets thumbnails decode for real, then settles animations.

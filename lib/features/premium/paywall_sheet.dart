@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/extensions/context_x.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/widgets/grouped_section.dart';
@@ -196,6 +197,42 @@ class _Plans extends StatelessWidget {
               : l10n.paywallLifetimeNote,
           textAlign: TextAlign.center,
           style: context.theme.textTheme.bodySmall,
+        ),
+        const _LegalLinks(),
+      ],
+    );
+  }
+}
+
+// Store rules require terms and privacy links next to the purchase button.
+class _LegalLinks extends StatelessWidget {
+  const _LegalLinks();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final palette = context.palette;
+    final style = TextButton.styleFrom(
+      foregroundColor: palette.secondaryLabel,
+      textStyle: context.theme.textTheme.bodySmall?.copyWith(
+        decoration: TextDecoration.underline,
+      ),
+      visualDensity: VisualDensity.compact,
+    );
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        TextButton(
+          style: style,
+          onPressed: () => context.openUrl(AppConfig.termsUrl),
+          child: Text(l10n.termsOfUse),
+        ),
+        Text('·', style: TextStyle(color: palette.tertiaryLabel)),
+        TextButton(
+          style: style,
+          onPressed: () => context.openUrl(AppConfig.privacyPolicyUrl),
+          child: Text(l10n.settingsPrivacy),
         ),
       ],
     );

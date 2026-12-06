@@ -12,4 +12,9 @@ abstract final class AppConfig {
   // Unlocks premium for testing: --dart-define-from-file=env/local.json.
   // Ignored in release builds so it can never ship.
   static const forcePremium = bool.fromEnvironment('FORCE_PREMIUM');
+
+  // Legal pages, served by GitHub Pages from docs/.
+  static const privacyPolicyUrl =
+      'https://hasannarli.github.io/snap_sweep/privacy.html';
+  static const termsUrl = 'https://hasannarli.github.io/snap_sweep/terms.html';
 }

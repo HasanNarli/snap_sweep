@@ -240,5 +240,6 @@
       "count": {"type": "int"}
     }
   },
-  "settingsPrivacyChoices": "Privacy choices"
+  "settingsPrivacyChoices": "Privacy choices",
+  "termsOfUse": "Terms of Use"
 }

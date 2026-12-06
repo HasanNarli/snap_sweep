@@ -1,0 +1,3 @@
+/* Permission prompts shown by iOS. */
+"NSPhotoLibraryUsageDescription" = "SnapSweep needs access to your photos so you can review and delete the ones you no longer want. Your photos never leave your device.";
+"NSUserTrackingUsageDescription" = "Your choice only changes how relevant the optional reward ads are. Your photos never leave your device.";
