@@ -54,7 +54,8 @@ Out of swipes: bottom sheet → [Watch ad +10] / [Premium: unlimited].
 - `flutter_riverpod` – state management
 - `shared_preferences` – daily swipe counter, stats
 - `purchases_flutter` (RevenueCat) – subscriptions behind `PurchaseService` (faked in tests). Entitlement id `premium`; the current offering's `annual` and `lifetime` packages feed the paywall. API keys come from `env/local.json` (`REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY`); without them the app runs as free tier.
-- `google_mobile_ads` – rewarded ads (Phase 6; needs iOS ATT + KVKK/GDPR consent)
+- `google_mobile_ads` – rewarded ads behind `AdService` (faked in tests). Consent (UMP: GDPR form, iOS ATT) is asked only when the user taps "Watch an ad"; settings shows "Privacy choices" where required. Unit ids come from `env/local.json` (`ADMOB_IOS_REWARDED_ID`, `ADMOB_ANDROID_REWARDED_ID`); debug builds fall back to Google's test units, release builds without ids show no ads. App ids live in `AndroidManifest.xml` / `Info.plist` (Google test ids until the real ones are set).
+- **Flutter version:** 3.47.x (CI pins 3.47.9). 3.50 deprecates `package:flutter/material.dart`; migrating to `material_ui` is a separate task.
 - Localization: TR + EN from the start (`flutter_localizations` + ARB)
 - Random pick: never load the whole gallery into memory; get the total count, fetch assets at random indexes.
 

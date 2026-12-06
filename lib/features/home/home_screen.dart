@@ -25,15 +25,16 @@ import 'limited_access_banner.dart';
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
-  void _start(BuildContext context, WidgetRef ref) {
+  Future<void> _start(BuildContext context, WidgetRef ref) async {
     ref.read(dailyQuotaProvider.notifier).ensureToday();
     final premium = ref.read(premiumProvider);
     if (!premium && ref.read(dailyQuotaProvider).isExhausted) {
-      showOutOfSwipesSheet(context);
-    } else {
-      ref.read(swipeFilterProvider.notifier).select(null);
-      context.push(AppRoutes.swipe);
+      // A watched ad adds swipes; carry straight on into a session.
+      final earned = await showOutOfSwipesSheet(context);
+      if (!earned || !context.mounted) return;
     }
+    ref.read(swipeFilterProvider.notifier).select(null);
+    context.push(AppRoutes.swipe);
   }
 
   String _greeting(BuildContext context, DateTime now) {

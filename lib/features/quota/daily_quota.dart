@@ -7,17 +7,31 @@ import '../../core/storage/preferences.dart';
 
 @immutable
 class DailyQuota {
-  const DailyQuota({required this.day, required this.used, this.bonus = 0});
+  const DailyQuota({
+    required this.day,
+    required this.used,
+    this.bonus = 0,
+    this.adsWatched = 0,
+  });
 
   final String day;
   final int used;
 
-  // Extra swipes earned today (rewarded ads, phase 6).
+  // Extra swipes earned today from rewarded ads.
   final int bonus;
+  final int adsWatched;
 
   int get limit => AppConfig.freeDailySwipes + bonus;
   int get remaining => (limit - used).clamp(0, limit);
   bool get isExhausted => remaining == 0;
+  bool get canWatchAd => adsWatched < AppConfig.maxRewardedAdsPerDay;
+
+  DailyQuota copyWith({int? used, int? bonus, int? adsWatched}) => DailyQuota(
+    day: day,
+    used: used ?? this.used,
+    bonus: bonus ?? this.bonus,
+    adsWatched: adsWatched ?? this.adsWatched,
+  );
 }
 
 final dailyQuotaProvider = NotifierProvider<DailyQuotaNotifier, DailyQuota>(
@@ -29,6 +43,7 @@ class DailyQuotaNotifier extends Notifier<DailyQuota> {
   static const _dayKey = 'quota_day';
   static const _usedKey = 'quota_used';
   static const _bonusKey = 'quota_bonus';
+  static const _adsKey = 'quota_ads';
 
   @override
   DailyQuota build() {
@@ -44,6 +59,7 @@ class DailyQuotaNotifier extends Notifier<DailyQuota> {
       day: today,
       used: prefs.getInt(_usedKey) ?? 0,
       bonus: prefs.getInt(_bonusKey) ?? 0,
+      adsWatched: prefs.getInt(_adsKey) ?? 0,
     );
   }
 
@@ -55,13 +71,26 @@ class DailyQuotaNotifier extends Notifier<DailyQuota> {
 
   void consume() {
     ensureToday();
-    _save(DailyQuota(day: state.day, used: state.used + 1, bonus: state.bonus));
+    _save(state.copyWith(used: state.used + 1));
   }
 
   void refund() {
     ensureToday();
     if (state.used == 0) return;
-    _save(DailyQuota(day: state.day, used: state.used - 1, bonus: state.bonus));
+    _save(state.copyWith(used: state.used - 1));
+  }
+
+  // A rewarded ad was watched to the end. False once today's ads are used up.
+  bool addAdBonus() {
+    ensureToday();
+    if (!state.canWatchAd) return false;
+    _save(
+      state.copyWith(
+        bonus: state.bonus + AppConfig.rewardedAdBonus,
+        adsWatched: state.adsWatched + 1,
+      ),
+    );
+    return true;
   }
 
   String _today() => dayKey(ref.read(clockProvider)());
@@ -71,6 +100,7 @@ class DailyQuotaNotifier extends Notifier<DailyQuota> {
     ref.read(sharedPreferencesProvider)
       ..setString(_dayKey, quota.day)
       ..setInt(_usedKey, quota.used)
-      ..setInt(_bonusKey, quota.bonus);
+      ..setInt(_bonusKey, quota.bonus)
+      ..setInt(_adsKey, quota.adsWatched);
   }
 }

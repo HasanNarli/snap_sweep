@@ -129,5 +129,10 @@
   "purchaseFailed": "Satın alma tamamlanamadı. Lütfen tekrar dene.",
   "restoreNone": "Önceki bir satın alma bulunamadı.",
   "restoreDone": "Satın alman geri yüklendi",
-  "homeUnlimited": "Pro ile sınırsız inceleme"
+  "homeUnlimited": "Pro ile sınırsız inceleme",
+  "outOfSwipesAdLoading": "Reklam yükleniyor…",
+  "outOfSwipesAdUnavailable": "Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.",
+  "outOfSwipesAdLimit": "Bugünkü reklam hakkını kullandın. Ücretsiz hakların gece yarısı yenilenir.",
+  "adRewardEarned": "+{count} fotoğraf hakkı eklendi",
+  "settingsPrivacyChoices": "Gizlilik tercihleri"
 }

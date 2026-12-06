@@ -463,4 +463,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeUnlimited => 'Unlimited reviews with Pro';
+
+  @override
+  String get outOfSwipesAdLoading => 'Loading ad…';
+
+  @override
+  String get outOfSwipesAdUnavailable =>
+      'No ad is available right now. Please try again later.';
+
+  @override
+  String get outOfSwipesAdLimit =>
+      'You\'ve used today\'s ad bonus. Your free reviews come back at midnight.';
+
+  @override
+  String adRewardEarned(int count) {
+    return '+$count reviews added';
+  }
+
+  @override
+  String get settingsPrivacyChoices => 'Privacy choices';
 }

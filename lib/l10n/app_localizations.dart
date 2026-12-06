@@ -823,6 +823,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlimited reviews with Pro'**
   String get homeUnlimited;
+
+  /// No description provided for @outOfSwipesAdLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading ad…'**
+  String get outOfSwipesAdLoading;
+
+  /// No description provided for @outOfSwipesAdUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No ad is available right now. Please try again later.'**
+  String get outOfSwipesAdUnavailable;
+
+  /// No description provided for @outOfSwipesAdLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used today\'s ad bonus. Your free reviews come back at midnight.'**
+  String get outOfSwipesAdLimit;
+
+  /// No description provided for @adRewardEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} reviews added'**
+  String adRewardEarned(int count);
+
+  /// No description provided for @settingsPrivacyChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy choices'**
+  String get settingsPrivacyChoices;
 }
 
 class _AppLocalizationsDelegate

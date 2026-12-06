@@ -73,4 +73,38 @@ void main() {
     }
     expect(container.read(dailyQuotaProvider).remaining, 0);
   });
+
+  test('a watched ad adds ten swipes, twice a day at most', () async {
+    final container = await create(
+      prefs: {'quota_day': '2026-10-04', 'quota_used': 15},
+    );
+    final quota = container.read(dailyQuotaProvider.notifier);
+
+    expect(quota.addAdBonus(), isTrue);
+    expect(container.read(dailyQuotaProvider).remaining, 10);
+    expect(quota.addAdBonus(), isTrue);
+    expect(container.read(dailyQuotaProvider).remaining, 20);
+    expect(container.read(dailyQuotaProvider).canWatchAd, isFalse);
+
+    expect(quota.addAdBonus(), isFalse);
+    expect(container.read(dailyQuotaProvider).remaining, 20);
+  });
+
+  test('ad bonus persists for the day and resets tomorrow', () async {
+    final container = await create(
+      prefs: {
+        'quota_day': '2026-10-04',
+        'quota_used': 15,
+        'quota_bonus': 10,
+        'quota_ads': 1,
+      },
+    );
+    expect(container.read(dailyQuotaProvider).remaining, 10);
+    expect(container.read(dailyQuotaProvider).canWatchAd, isTrue);
+
+    clock.now = DateTime(2026, 10, 5, 9);
+    container.read(dailyQuotaProvider.notifier).ensureToday();
+    final next = container.read(dailyQuotaProvider);
+    expect((next.remaining, next.adsWatched), (15, 0));
+  });
 }

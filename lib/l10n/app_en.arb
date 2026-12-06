@@ -230,5 +230,15 @@
   "purchaseFailed": "The purchase didn't go through. Please try again.",
   "restoreNone": "No earlier purchase was found.",
   "restoreDone": "Your purchase is restored",
-  "homeUnlimited": "Unlimited reviews with Pro"
+  "homeUnlimited": "Unlimited reviews with Pro",
+  "outOfSwipesAdLoading": "Loading ad…",
+  "outOfSwipesAdUnavailable": "No ad is available right now. Please try again later.",
+  "outOfSwipesAdLimit": "You've used today's ad bonus. Your free reviews come back at midnight.",
+  "adRewardEarned": "+{count} reviews added",
+  "@adRewardEarned": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "settingsPrivacyChoices": "Privacy choices"
 }
