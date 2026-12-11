@@ -332,12 +332,6 @@ abstract class AppLocalizations {
   /// **'Your free reviews reset in {hours}h {minutes}m. Want to keep going?'**
   String outOfSwipesBody(int hours, int minutes);
 
-  /// No description provided for @outOfSwipesWatchAd.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch an ad for +{count}'**
-  String outOfSwipesWatchAd(int count);
-
   /// No description provided for @outOfSwipesGoPro.
   ///
   /// In en, this message translates to:
@@ -728,18 +722,6 @@ abstract class AppLocalizations {
   /// **'Screenshots, videos, recordings, dates'**
   String get paywallCategoriesHint;
 
-  /// No description provided for @paywallNoAds.
-  ///
-  /// In en, this message translates to:
-  /// **'No ads'**
-  String get paywallNoAds;
-
-  /// No description provided for @paywallNoAdsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ll never be asked to watch one'**
-  String get paywallNoAdsHint;
-
   /// No description provided for @planYearly.
   ///
   /// In en, this message translates to:
@@ -823,36 +805,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlimited reviews with Pro'**
   String get homeUnlimited;
-
-  /// No description provided for @outOfSwipesAdLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading ad…'**
-  String get outOfSwipesAdLoading;
-
-  /// No description provided for @outOfSwipesAdUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'No ad is available right now. Please try again later.'**
-  String get outOfSwipesAdUnavailable;
-
-  /// No description provided for @outOfSwipesAdLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ve used today\'s ad bonus. Your free reviews come back at midnight.'**
-  String get outOfSwipesAdLimit;
-
-  /// No description provided for @adRewardEarned.
-  ///
-  /// In en, this message translates to:
-  /// **'+{count} reviews added'**
-  String adRewardEarned(int count);
-
-  /// No description provided for @settingsPrivacyChoices.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy choices'**
-  String get settingsPrivacyChoices;
 
   /// No description provided for @termsOfUse.
   ///

@@ -5,7 +5,6 @@ import '../../core/config/app_config.dart';
 import '../../core/extensions/context_x.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/widgets/grouped_section.dart';
-import '../ads/ad_service.dart';
 import '../premium/premium_provider.dart';
 
 Future<void> showSettingsSheet(BuildContext context) {
@@ -29,22 +28,9 @@ class _SettingsSheet extends ConsumerWidget {
     );
   }
 
-  void _privacyChoices(BuildContext context, WidgetRef ref) {
-    Navigator.of(context).pop();
-    ref.read(adServiceProvider).showPrivacyOptions();
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    // Ad consent can be changed later in regions that require it.
-    final privacyChoices =
-        ref.watch(privacyOptionsRequiredProvider).value ?? false;
-    final items = [
-      (Icons.star_outline_rounded, l10n.settingsRate),
-      (Icons.mail_outline_rounded, l10n.settingsContact),
-    ];
-
     return SafeArea(
       child: SingleChildScrollView(
         child: Padding(
@@ -77,22 +63,26 @@ class _SettingsSheet extends ConsumerWidget {
                       context.openUrl(AppConfig.privacyPolicyUrl);
                     },
                   ),
-                  if (privacyChoices)
-                    GroupedRow(
-                      icon: Icons.verified_user_outlined,
-                      title: l10n.settingsPrivacyChoices,
-                      onTap: () => _privacyChoices(context, ref),
-                    ),
-                  for (final (icon, label) in items)
-                    // TODO(phase-7): store rating and contact links.
-                    GroupedRow(
-                      icon: icon,
-                      title: label,
-                      onTap: () {
-                        Navigator.of(context).pop();
-                        context.showComingSoon();
-                      },
-                    ),
+                  // TODO(phase-7): open the store listing once the app is live.
+                  GroupedRow(
+                    icon: Icons.star_outline_rounded,
+                    title: l10n.settingsRate,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      context.showComingSoon();
+                    },
+                  ),
+                  GroupedRow(
+                    icon: Icons.mail_outline_rounded,
+                    title: l10n.settingsContact,
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      context.openEmail(
+                        AppConfig.supportEmail,
+                        subject: l10n.appTitle,
+                      );
+                    },
+                  ),
                 ],
               ),
             ],

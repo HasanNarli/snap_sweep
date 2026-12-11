@@ -12,7 +12,6 @@ import 'package:snap_sweep/features/gallery/gallery_access_provider.dart';
 import 'package:snap_sweep/features/gallery/gallery_photo.dart';
 import 'package:snap_sweep/features/gallery/gallery_service.dart';
 import 'package:snap_sweep/features/premium/purchase_service.dart';
-import 'package:snap_sweep/features/ads/ad_service.dart';
 
 class FakeGalleryService implements GalleryService {
   FakeGalleryService({
@@ -118,7 +117,6 @@ Future<List<Override>> testOverrides({
   TestClock? clock,
   bool premium = false,
   FakePurchaseService? purchases,
-  FakeAdService? ads,
 }) async {
   final fake = gallery ?? FakeGalleryService(access: GalleryAccess.granted);
   final time = clock ?? TestClock();
@@ -135,7 +133,6 @@ Future<List<Override>> testOverrides({
     purchaseServiceProvider.overrideWithValue(
       purchases ?? FakePurchaseService(premium: premium),
     ),
-    adServiceProvider.overrideWithValue(ads ?? FakeAdService()),
   ];
 }
 
@@ -179,29 +176,4 @@ class FakePurchaseService implements PurchaseService {
 
   @override
   Future<bool> restore() async => premium = premium || ownsEarlierPurchase;
-}
-
-class FakeAdService implements AdService {
-  FakeAdService({
-    this.outcome = RewardOutcome.earned,
-    this.privacyRequired = false,
-  });
-
-  // What every showRewarded() returns.
-  RewardOutcome outcome;
-  bool privacyRequired;
-  int shown = 0;
-  int privacyOptionsShown = 0;
-
-  @override
-  Future<RewardOutcome> showRewarded() async {
-    shown++;
-    return outcome;
-  }
-
-  @override
-  Future<bool> privacyOptionsRequired() async => privacyRequired;
-
-  @override
-  Future<void> showPrivacyOptions() async => privacyOptionsShown++;
 }

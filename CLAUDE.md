@@ -16,11 +16,11 @@ Repo: https://github.com/HasanNarli/snap_sweep
 
 - **Swipe:** left = delete, right = keep. Swiping does not delete immediately; the photo is added to a "to delete" list.
 - **Batch delete:** At the end of a session a "Review" screen lists the marked photos; one system confirmation deletes them all. Undo button available while swiping.
-- **Free tier:** 15 random photos per day (ungrouped, from the whole gallery). Rewarded ad grants +10, max 2 ads per day.
+- **Free tier:** 20 random photos per day (ungrouped, from the whole gallery), resetting at local midnight. No ads of any kind (decided Dec 2026: ad revenue in TR is negligible and hurts the experience).
 - **Premium (subscription):** Unlimited swipes + filters: screenshots, screen recordings, videos, date range. Similar/duplicate detection deferred to v1.1.
 - **Premium filters:** a category is one continuous session (no batches, no quota), oldest first, loaded 50 at a time. "Large videos" = videos of 50 MB or more. Home shows each category's count and size.
 - **Pricing:** Yearly + lifetime (one-time). NO weekly plan. Competitive TR pricing; exact TRY prices set near release.
-- **Positioning:** "Your photos never leave your phone" (no server), show freed space (MB/GB), clean experience (only user-initiated rewarded ads, no banners/interstitials).
+- **Positioning:** "Your photos never leave your phone" (no server), show freed space (MB/GB), no ads for anyone.
 - **Permissions:** Request full gallery access; handle limited (iOS "selected photos", Android 14 partial) and denied states properly.
 
 ## Design language
@@ -40,12 +40,12 @@ Repo: https://github.com/HasanNarli/snap_sweep
 
 1. **Onboarding + permission** – photo stack hero, "Clear space. Keep memories.", 3 feature rows, "Allow Photo Access" / "Not Now"; permission screen when denied.
 2. **Home** – greeting, storage reclaimed card (+this week chip, cleaned/sessions/avg size), daily session card (resets countdown, progress, "Start cleaning"), smart categories (Pro locked; duplicates/blurry "Soon"), upgrade card.
-3. **Swipe** – "7 of 15" header, 4:5 card with frosted date • size pill, delete/undo/keep controls, "Marked • 4.2 MB" toast, "Finish".
+3. **Swipe** – "7 of 20" header, 4:5 card with frosted date • size pill, delete/undo/keep controls, "Marked • 4.2 MB" toast, "Finish".
 4. **Review & delete** – grid with per-photo size labels and Kept state, select/deselect all, trash note, "Delete 10 photos (216.7 MB)" + "Keep all", then result screen.
 5. **Paywall** – Phase 6.
 - **Settings** – bottom sheet: restore purchases, privacy policy, rate app, contact.
 
-Out of swipes: bottom sheet → [Watch ad +10] / [Premium: unlimited].
+Out of swipes: bottom sheet → reset countdown, [Premium: unlimited] / [Not now].
 
 ## Tech stack
 
@@ -54,7 +54,6 @@ Out of swipes: bottom sheet → [Watch ad +10] / [Premium: unlimited].
 - `flutter_riverpod` – state management
 - `shared_preferences` – daily swipe counter, stats
 - `purchases_flutter` (RevenueCat) – subscriptions behind `PurchaseService` (faked in tests). Entitlement id `premium`; the current offering's `annual` and `lifetime` packages feed the paywall. API keys come from `env/local.json` (`REVENUECAT_IOS_KEY`, `REVENUECAT_ANDROID_KEY`); without them the app runs as free tier.
-- `google_mobile_ads` – rewarded ads behind `AdService` (faked in tests). Consent (UMP: GDPR form, iOS ATT) is asked only when the user taps "Watch an ad"; settings shows "Privacy choices" where required. Unit ids come from `env/local.json` (`ADMOB_IOS_REWARDED_ID`, `ADMOB_ANDROID_REWARDED_ID`); debug builds fall back to Google's test units, release builds without ids show no ads. App ids live in `AndroidManifest.xml` / `Info.plist` (Google test ids until the real ones are set).
 - **Flutter version:** 3.47.x (CI pins 3.47.9). 3.50 deprecates `package:flutter/material.dart`; migrating to `material_ui` is a separate task.
 - Localization: TR + EN from the start (`flutter_localizations` + ARB)
 - Random pick: never load the whole gallery into memory; get the total count, fetch assets at random indexes.
@@ -63,11 +62,11 @@ Out of swipes: bottom sheet → [Watch ad +10] / [Premium: unlimited].
 
 - [x] Phase 0 – Foundation: theme, folder structure, routing, TR/EN
 - [x] Phase 1 – Onboarding + permission (full/limited/denied)
-- [x] Phase 2 – Swipe screen: random 15, swipe, undo, to-delete list
+- [x] Phase 2 – Swipe screen: random daily batch, swipe, undo, to-delete list
 - [x] Phase 3 – Review & batch delete, freed space, result screen
 - [x] Phase 4 – Home: daily swipes, stats, locked categories
 - [x] Phase 5 – Polish: icon, splash, real-device testing, large-gallery performance
-- [ ] Phase 6 – Premium (RevenueCat) + paywall + filters + rewarded ads
+- [ ] Phase 6 – Premium (RevenueCat) + paywall + filters
 - [ ] Phase 7 – Release: privacy policy, store assets, Android first then iOS
 - [ ] v1.1 – Similar/duplicate photo detection
 
@@ -78,5 +77,6 @@ Tick the box when a phase is done.
 - Windows (Android) + Mac (iOS build/test).
 - Design: Google Stitch → Figma; if a Figma link is given, read it via Figma MCP and implement in Flutter.
 - Bundle ID: `com.hasannarli.snapsweep` (iOS and Android)
+- Website: `docs/` served by GitHub Pages at https://hasannarli.github.io/snap_sweep/ (support, privacy policy, terms; TR + EN on one page each). The app links to it via `AppConfig`; support email `AppConfig.supportEmail`.
 - Build flags: `env/local.json` (git-ignored; template `env/local.example.json`) via `--dart-define-from-file`. `FORCE_PREMIUM: true` unlocks premium in debug/profile builds; release builds ignore it. VS Code launch configs in `.vscode/launch.json` pass the file.
 - Claude Code permissions: safe shared rules in `.claude/settings.json` (destructive git commands denied); broad personal allows go in the git-ignored `.claude/settings.local.json`.

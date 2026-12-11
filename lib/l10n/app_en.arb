@@ -75,12 +75,6 @@
       "minutes": { "type": "int" }
     }
   },
-  "outOfSwipesWatchAd": "Watch an ad for +{count}",
-  "@outOfSwipesWatchAd": {
-    "placeholders": {
-      "count": { "type": "int" }
-    }
-  },
   "outOfSwipesGoPro": "Go unlimited with Pro",
   "pro": "Pro",
   "soon": "Soon",
@@ -210,8 +204,6 @@
   "paywallUnlimitedHint": "No daily limit",
   "paywallCategories": "Smart categories",
   "paywallCategoriesHint": "Screenshots, videos, recordings, dates",
-  "paywallNoAds": "No ads",
-  "paywallNoAdsHint": "You'll never be asked to watch one",
   "planYearly": "Yearly",
   "planYearlyHint": "Billed once a year",
   "planPerMonth": "{price} per month, billed yearly",
@@ -231,15 +223,5 @@
   "restoreNone": "No earlier purchase was found.",
   "restoreDone": "Your purchase is restored",
   "homeUnlimited": "Unlimited reviews with Pro",
-  "outOfSwipesAdLoading": "Loading ad…",
-  "outOfSwipesAdUnavailable": "No ad is available right now. Please try again later.",
-  "outOfSwipesAdLimit": "You've used today's ad bonus. Your free reviews come back at midnight.",
-  "adRewardEarned": "+{count} reviews added",
-  "@adRewardEarned": {
-    "placeholders": {
-      "count": {"type": "int"}
-    }
-  },
-  "settingsPrivacyChoices": "Privacy choices",
   "termsOfUse": "Terms of Use"
 }

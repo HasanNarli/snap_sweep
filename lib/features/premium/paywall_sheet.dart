@@ -109,11 +109,6 @@ class _PaywallSheetState extends ConsumerState<_PaywallSheet> {
                 title: l10n.paywallCategories,
                 subtitle: l10n.paywallCategoriesHint,
               ),
-              GroupedRow(
-                icon: Icons.block_rounded,
-                title: l10n.paywallNoAds,
-                subtitle: l10n.paywallNoAdsHint,
-              ),
             ],
           ),
           const SizedBox(height: AppSpacing.lg),

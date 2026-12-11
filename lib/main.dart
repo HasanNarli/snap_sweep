@@ -5,8 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/storage/preferences.dart';
-import 'features/ads/ad_service.dart';
-import 'features/ads/admob_ad_service.dart';
 import 'features/gallery/gallery_access_provider.dart';
 import 'features/gallery/gallery_service.dart';
 import 'features/gallery/photo_manager_gallery_service.dart';
@@ -30,7 +28,6 @@ Future<void> main() async {
         galleryServiceProvider.overrideWithValue(gallery),
         initialGalleryAccessProvider.overrideWithValue(access),
         purchaseServiceProvider.overrideWithValue(purchases),
-        adServiceProvider.overrideWithValue(AdMobAdService()),
       ],
       child: const SnapSweepApp(),
     ),

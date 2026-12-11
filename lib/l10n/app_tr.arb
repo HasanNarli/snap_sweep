@@ -43,7 +43,6 @@
 
   "outOfSwipesTitle": "Bugünlük bu kadar",
   "outOfSwipesBody": "Ücretsiz hakların {hours} sa {minutes} dk sonra yenilenir. Devam etmek ister misin?",
-  "outOfSwipesWatchAd": "Reklam izle, +{count} hak kazan",
   "outOfSwipesGoPro": "Pro ile sınırsız temizle",
   "pro": "Pro",
   "soon": "Yakında",
@@ -114,8 +113,6 @@
   "paywallUnlimitedHint": "Günlük sınır yok",
   "paywallCategories": "Akıllı kategoriler",
   "paywallCategoriesHint": "Ekran görüntüsü, video, kayıt ve tarih",
-  "paywallNoAds": "Reklam yok",
-  "paywallNoAdsHint": "Hiçbir zaman reklam izlemen istenmez",
   "planYearly": "Yıllık",
   "planYearlyHint": "Yılda bir kez ödenir",
   "planPerMonth": "Aylık {price}, yıllık ödenir",
@@ -130,10 +127,5 @@
   "restoreNone": "Önceki bir satın alma bulunamadı.",
   "restoreDone": "Satın alman geri yüklendi",
   "homeUnlimited": "Pro ile sınırsız inceleme",
-  "outOfSwipesAdLoading": "Reklam yükleniyor…",
-  "outOfSwipesAdUnavailable": "Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.",
-  "outOfSwipesAdLimit": "Bugünkü reklam hakkını kullandın. Ücretsiz hakların gece yarısı yenilenir.",
-  "adRewardEarned": "+{count} fotoğraf hakkı eklendi",
-  "settingsPrivacyChoices": "Gizlilik tercihleri",
   "termsOfUse": "Kullanım Koşulları"
 }

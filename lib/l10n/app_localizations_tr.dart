@@ -144,11 +144,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String outOfSwipesWatchAd(int count) {
-    return 'Reklam izle, +$count hak kazan';
-  }
-
-  @override
   String get outOfSwipesGoPro => 'Pro ile sınırsız temizle';
 
   @override
@@ -377,12 +372,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallCategoriesHint => 'Ekran görüntüsü, video, kayıt ve tarih';
 
   @override
-  String get paywallNoAds => 'Reklam yok';
-
-  @override
-  String get paywallNoAdsHint => 'Hiçbir zaman reklam izlemen istenmez';
-
-  @override
   String get planYearly => 'Yıllık';
 
   @override
@@ -426,25 +415,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeUnlimited => 'Pro ile sınırsız inceleme';
-
-  @override
-  String get outOfSwipesAdLoading => 'Reklam yükleniyor…';
-
-  @override
-  String get outOfSwipesAdUnavailable =>
-      'Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.';
-
-  @override
-  String get outOfSwipesAdLimit =>
-      'Bugünkü reklam hakkını kullandın. Ücretsiz hakların gece yarısı yenilenir.';
-
-  @override
-  String adRewardEarned(int count) {
-    return '+$count fotoğraf hakkı eklendi';
-  }
-
-  @override
-  String get settingsPrivacyChoices => 'Gizlilik tercihleri';
 
   @override
   String get termsOfUse => 'Kullanım Koşulları';

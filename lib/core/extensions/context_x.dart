@@ -24,6 +24,15 @@ extension ContextX on BuildContext {
   Future<void> openUrl(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
 
+  // Opens the mail app with a new message.
+  Future<void> openEmail(String address, {String? subject}) => launchUrl(
+    Uri(
+      scheme: 'mailto',
+      path: address,
+      query: subject == null ? null : 'subject=${Uri.encodeComponent(subject)}',
+    ),
+  );
+
   void showComingSoon() {
     ScaffoldMessenger.of(this)
       ..hideCurrentSnackBar()
