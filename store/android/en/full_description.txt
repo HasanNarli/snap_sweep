@@ -1,0 +1,25 @@
+Is your gallery overflowing, but deciding what to delete feels like a chore? SnapSweep shows you your photos one at a time: swipe left to delete, right to keep. Free up space in minutes.
+
+HOW IT WORKS
+• Swipe: Random photos from your gallery come up as cards. Left to delete, right to keep. Swiped the wrong way? Undo with one tap.
+• Review: At the end of a session you see everything you marked. Keep any you like, delete the rest with one confirmation.
+• Free up space: Deleted photos go to your gallery's "Recently Deleted" folder, where you can usually recover them for 30 days. Track how much space you've freed on the home screen.
+
+YOUR PRIVACY COMES FIRST
+• Your photos never leave your phone. No server, no upload, no account.
+• No ads, no tracking.
+
+FREE
+• 20 photos every day. Your reviews renew every midnight.
+
+SNAPSWEEP PRO
+• Unlimited cleaning: no daily limit.
+• Smart categories: screenshots, large videos, screen recordings and any date range you pick.
+• Yearly subscription or a one-time lifetime purchase.
+
+Turkish and English, light and dark themes.
+
+The yearly subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Payment is charged to your Google Play account when you confirm the purchase. You can manage and cancel your subscription in your Google Play account settings.
+
+Terms of Use: https://hasannarli.github.io/snap_sweep/terms.html
+Privacy Policy: https://hasannarli.github.io/snap_sweep/privacy.html

@@ -173,13 +173,21 @@ Export compliance: already answered in `Info.plist` (`ITSAppUsesNonExemptEncrypt
 | Section | Answer |
 |---|---|
 | Ads | No, the app does not contain ads |
-| App access | All functionality is available without special access (no login) |
+| App access | **Yes, restricted parts:** Pro is paid (Play's form lists subscriptions and one-time products as restricted). No login; leave credentials empty and use the reviewer instructions below |
 | Target audience | 18 and over (keeps the app out of Families policy requirements) |
 | Content rating (IARC) | Utility; answer "No" to every content question. Expected: PEGI 3 / Everyone |
 | News app | No |
 | Government app | No |
 | Financial features | No |
 | Health | No |
+
+### App access: reviewer instructions
+
+Instruction name: `SnapSweep Pro features` (Play allows 500 characters)
+
+```
+No login needed. Everything is free except Pro. Free: 20 photos/day. Tap "Start cleaning", swipe left to mark for deletion, right to keep, then "Finish" to review and delete (Android asks to confirm). Pro, bought via Google Play Billing (yearly or lifetime), removes the daily limit and unlocks smart categories (Screenshots, Large videos, Screen recordings, Date range). Open it from "Upgrade" on home or by tapping a category. "Restore purchases" is in Settings (top-right icon).
+```
 
 ### Data safety
 
