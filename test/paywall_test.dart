@@ -29,6 +29,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Upgrade'), 200);
+    await tester.ensureVisible(find.text('Upgrade'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Upgrade'));
     await tester.pumpAndSettle();
     return store;
@@ -52,6 +54,11 @@ void main() {
     expect(find.text('Welcome to Pro'), findsOneWidget);
     // The upgrade card is gone and the daily card is unlimited.
     expect(find.text('Upgrade'), findsNothing);
+    // Home was scrolled down to reach Upgrade; the daily card is above.
+    await tester.scrollUntilVisible(
+      find.text('Unlimited reviews with Pro'),
+      -200,
+    );
     expect(find.text('Unlimited reviews with Pro'), findsOneWidget);
   });
 

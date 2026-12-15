@@ -462,4 +462,72 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get categoryWhatsAppHint => 'Sohbetlerden gelen fotoğraf ve videolar';
+
+  @override
+  String get compressTitle => 'Videoları sıkıştır';
+
+  @override
+  String get compressHint => 'Silmeden yer aç';
+
+  @override
+  String get compressIntro =>
+      'Büyük videolar telefonunda, en fazla 1080p olarak yeniden kodlanır. Her kopya tarihini ve konumunu korur; orijinaller sen silene kadar kalır.';
+
+  @override
+  String get compressEmpty => '50 MB üstü video yok';
+
+  @override
+  String compressAction(int count) {
+    return '$count videoyu sıkıştır';
+  }
+
+  @override
+  String compressRunning(int current, int total) {
+    return '$total videodan $current. sıkıştırılıyor';
+  }
+
+  @override
+  String get compressStop => 'Bu videodan sonra dur';
+
+  @override
+  String get compressKeepOpen => 'Bitene kadar SnapSweep\'i açık tut.';
+
+  @override
+  String get compressNotSmaller => 'Zaten küçük';
+
+  @override
+  String get compressFailed => 'Sıkıştırılamadı';
+
+  @override
+  String compressDoneTitle(int count) {
+    return '$count video sıkıştırıldı';
+  }
+
+  @override
+  String compressDoneBody(String size) {
+    return 'Orijinalleri silerek $size yer aç. 30 gün boyunca Son Silinenler\'de kalırlar.';
+  }
+
+  @override
+  String get compressNothingSaved =>
+      'Bu videoların hiçbiri küçülmedi. Hiçbir şey değişmedi.';
+
+  @override
+  String compressDeleteOriginals(int count) {
+    return '$count orijinali sil';
+  }
+
+  @override
+  String get compressKeepOriginals => 'Orijinalleri tut';
+
+  @override
+  String resultCompressedCount(int count) {
+    return '$count video sıkıştırıldı';
+  }
+
+  @override
+  String get paywallCompress => 'Video sıkıştırma';
+
+  @override
+  String get paywallCompressHint => 'Silmeden yer aç';
 }

@@ -1,5 +1,4 @@
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../filters/media_filter.dart';
@@ -12,6 +11,20 @@ enum GalleryAccess {
   undetermined;
 
   bool get canBrowse => this == granted || this == limited;
+}
+
+enum CompressOutcome { compressed, notSmaller, failed }
+
+// One video's compression: the saved copy's id and size when it worked.
+@immutable
+class CompressResult {
+  const CompressResult(this.outcome, {this.copyId, this.copyBytes = 0});
+
+  static const failed = CompressResult(CompressOutcome.failed);
+
+  final CompressOutcome outcome;
+  final String? copyId;
+  final int copyBytes;
 }
 
 // Platform gallery access; faked in tests.
@@ -42,6 +55,16 @@ abstract interface class GalleryService {
   // Adds to the gallery's Favorites; Android asks once for the whole batch.
   // Returns ids actually favorited.
   Future<List<String>> favoritePhotos(List<String> ids);
+
+  // iOS and Android 10+.
+  bool get supportsCompression;
+
+  // Saves a smaller copy (HEVC, at most 1080p) beside the original, which is
+  // left alone. A copy under 20% smaller is dropped as notSmaller.
+  Future<CompressResult> compressVideo(
+    String id, {
+    ValueChanged<double>? onProgress,
+  });
 }
 
 // Overridden in main() with the real implementation.

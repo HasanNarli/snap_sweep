@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:photo_manager/photo_manager.dart';
@@ -23,15 +24,27 @@ class PhotoManagerGalleryService implements GalleryService {
   // Batch favorites on Android (see MainActivity.kt).
   static const _media = MethodChannel('snapsweep/media');
   bool _supportsFavorites = Platform.isIOS;
+  bool _supportsCompression = Platform.isIOS;
+  // Progress callbacks of running compressions, by video id.
+  final _compressing = <String, ValueChanged<double>>{};
 
   // Reads platform abilities once at startup.
   Future<void> prepare() async {
+    _media.setMethodCallHandler((call) async {
+      if (call.method != 'compressProgress') return;
+      final args = Map<String, Object?>.from(call.arguments as Map);
+      final progress = (args['progress'] as num?)?.toDouble() ?? 0;
+      _compressing[args['id']]?.call(progress.clamp(0, 1));
+    });
     if (!Platform.isAndroid) return;
     try {
       _supportsFavorites =
           await _media.invokeMethod<bool>('supportsFavorites') ?? false;
+      _supportsCompression =
+          await _media.invokeMethod<bool>('supportsCompression') ?? false;
     } on PlatformException {
       _supportsFavorites = false;
+      _supportsCompression = false;
     }
   }
 
@@ -363,6 +376,48 @@ class PhotoManagerGalleryService implements GalleryService {
       }
     }
     return favorited;
+  }
+
+  @override
+  bool get supportsCompression => _supportsCompression;
+
+  @override
+  Future<CompressResult> compressVideo(
+    String id, {
+    ValueChanged<double>? onProgress,
+  }) async {
+    final asset = await _asset(id);
+    if (asset == null || !_supportsCompression) return CompressResult.failed;
+    if (onProgress != null) _compressing[id] = onProgress;
+    try {
+      final reply = await _media.invokeMapMethod<String, Object?>(
+        'compressVideo',
+        {
+          'id': id,
+          'shortSide': min(asset.width, asset.height),
+          'bytes': await _sizeOf(asset),
+        },
+      );
+      return switch (reply?['outcome']) {
+        'compressed' => _compressed(reply!),
+        'notSmaller' => const CompressResult(CompressOutcome.notSmaller),
+        _ => CompressResult.failed,
+      };
+    } on PlatformException {
+      return CompressResult.failed;
+    } finally {
+      _compressing.remove(id);
+    }
+  }
+
+  CompressResult _compressed(Map<String, Object?> reply) {
+    // The new copy may itself be a large video; rescan next time.
+    _largeVideos = null;
+    return CompressResult(
+      CompressOutcome.compressed,
+      copyId: reply['id'] as String?,
+      copyBytes: (reply['bytes'] as num?)?.toInt() ?? 0,
+    );
   }
 
   GalleryPhoto _remember(AssetEntity asset) {

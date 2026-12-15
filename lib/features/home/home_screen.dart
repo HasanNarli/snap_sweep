@@ -13,6 +13,7 @@ import '../../shared/widgets/round_icon_button.dart';
 import '../filters/category_summary_provider.dart';
 import '../filters/media_filter.dart';
 import '../filters/media_filter_labels.dart';
+import '../gallery/gallery_service.dart';
 import '../premium/paywall_sheet.dart';
 import '../premium/premium_provider.dart';
 import '../quota/daily_quota.dart';
@@ -454,6 +455,11 @@ class _SmartCategories extends ConsumerWidget {
     context.push(AppRoutes.swipe);
   }
 
+  Future<void> _openCompress(BuildContext context, WidgetRef ref) async {
+    if (!ref.read(premiumProvider) && !await showPaywall(context)) return;
+    if (context.mounted) context.push(AppRoutes.compress);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -467,6 +473,8 @@ class _SmartCategories extends ConsumerWidget {
       (Icons.blur_on_rounded, l10n.categoryBlurry, l10n.categoryBlurryHint),
     ];
 
+    final compress = ref.read(galleryServiceProvider).supportsCompression;
+
     return GroupedSection(
       header: l10n.homeSmartCategories,
       children: [
@@ -478,6 +486,15 @@ class _SmartCategories extends ConsumerWidget {
             badge: premium ? null : TagLabel(text: l10n.pro),
             locked: !premium,
             onTap: () => _open(context, ref, category),
+          ),
+        if (compress)
+          GroupedRow(
+            icon: Icons.compress_rounded,
+            title: l10n.compressTitle,
+            subtitle: l10n.compressHint,
+            badge: premium ? null : TagLabel(text: l10n.pro),
+            locked: !premium,
+            onTap: () => _openCompress(context, ref),
           ),
         for (final (icon, title, hint) in upcoming)
           GroupedRow(

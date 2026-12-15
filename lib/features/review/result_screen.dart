@@ -74,7 +74,9 @@ class _ResultScreenState extends State<ResultScreen> {
               const SizedBox(height: AppSpacing.sm),
               Text(l10n.resultFreed, style: textTheme.labelMedium),
               Text(
-                l10n.resultDeletedCount(result.photosDeleted),
+                result.videosCompressed > 0
+                    ? l10n.resultCompressedCount(result.videosCompressed)
+                    : l10n.resultDeletedCount(result.photosDeleted),
                 style: textTheme.labelMedium,
               ),
               if (result.photosFavorited > 0)

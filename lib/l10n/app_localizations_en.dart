@@ -528,4 +528,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryWhatsAppHint => 'Photos and videos from your chats';
+
+  @override
+  String get compressTitle => 'Compress videos';
+
+  @override
+  String get compressHint => 'Free up space without deleting';
+
+  @override
+  String get compressIntro =>
+      'Large videos are re-encoded on your phone, at up to 1080p. Each copy keeps its date and place; originals stay until you delete them.';
+
+  @override
+  String get compressEmpty => 'No videos over 50 MB';
+
+  @override
+  String compressAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Compress $count videos',
+      one: 'Compress 1 video',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressRunning(int current, int total) {
+    return 'Compressing $current of $total';
+  }
+
+  @override
+  String get compressStop => 'Stop after this video';
+
+  @override
+  String get compressKeepOpen => 'Keep SnapSweep open until it finishes.';
+
+  @override
+  String get compressNotSmaller => 'Already compact';
+
+  @override
+  String get compressFailed => 'Couldn\'t compress';
+
+  @override
+  String compressDoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count videos compressed',
+      one: '1 video compressed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String compressDoneBody(String size) {
+    return 'Delete the originals to free $size. They go to Recently Deleted for 30 days.';
+  }
+
+  @override
+  String get compressNothingSaved =>
+      'None of these videos got smaller. Nothing was changed.';
+
+  @override
+  String compressDeleteOriginals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count originals',
+      one: 'Delete 1 original',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compressKeepOriginals => 'Keep originals';
+
+  @override
+  String resultCompressedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count videos compressed',
+      one: '1 video compressed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paywallCompress => 'Video compression';
+
+  @override
+  String get paywallCompressHint => 'Free up space without deleting';
 }

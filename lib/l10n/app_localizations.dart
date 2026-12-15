@@ -877,6 +877,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photos and videos from your chats'**
   String get categoryWhatsAppHint;
+
+  /// No description provided for @compressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress videos'**
+  String get compressTitle;
+
+  /// No description provided for @compressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Free up space without deleting'**
+  String get compressHint;
+
+  /// No description provided for @compressIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Large videos are re-encoded on your phone, at up to 1080p. Each copy keeps its date and place; originals stay until you delete them.'**
+  String get compressIntro;
+
+  /// No description provided for @compressEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No videos over 50 MB'**
+  String get compressEmpty;
+
+  /// No description provided for @compressAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Compress 1 video} other{Compress {count} videos}}'**
+  String compressAction(int count);
+
+  /// No description provided for @compressRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Compressing {current} of {total}'**
+  String compressRunning(int current, int total);
+
+  /// No description provided for @compressStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop after this video'**
+  String get compressStop;
+
+  /// No description provided for @compressKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep SnapSweep open until it finishes.'**
+  String get compressKeepOpen;
+
+  /// No description provided for @compressNotSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Already compact'**
+  String get compressNotSmaller;
+
+  /// No description provided for @compressFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t compress'**
+  String get compressFailed;
+
+  /// No description provided for @compressDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 video compressed} other{{count} videos compressed}}'**
+  String compressDoneTitle(int count);
+
+  /// No description provided for @compressDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the originals to free {size}. They go to Recently Deleted for 30 days.'**
+  String compressDoneBody(String size);
+
+  /// No description provided for @compressNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these videos got smaller. Nothing was changed.'**
+  String get compressNothingSaved;
+
+  /// No description provided for @compressDeleteOriginals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 original} other{Delete {count} originals}}'**
+  String compressDeleteOriginals(int count);
+
+  /// No description provided for @compressKeepOriginals.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep originals'**
+  String get compressKeepOriginals;
+
+  /// No description provided for @resultCompressedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 video compressed} other{{count} videos compressed}}'**
+  String resultCompressedCount(int count);
+
+  /// No description provided for @paywallCompress.
+  ///
+  /// In en, this message translates to:
+  /// **'Video compression'**
+  String get paywallCompress;
+
+  /// No description provided for @paywallCompressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Free up space without deleting'**
+  String get paywallCompressHint;
 }
 
 class _AppLocalizationsDelegate

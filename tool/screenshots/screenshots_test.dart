@@ -453,6 +453,8 @@ void main() {
   testWidgets('paywall', (tester) async {
     await boot(tester, dark: false);
     await tester.scrollUntilVisible(find.text(l10n.upgrade), 200);
+    await tester.ensureVisible(find.text(l10n.upgrade));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.upgrade));
     await _settle(tester);
     await _shoot(tester, 'paywall');

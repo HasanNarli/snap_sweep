@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/compress/compress_screen.dart';
 import '../../features/gallery/gallery_access_provider.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/onboarding/onboarding_provider.dart';
@@ -19,6 +20,7 @@ abstract final class AppRoutes {
   static const swipe = '/swipe';
   static const review = '/review';
   static const result = '/result';
+  static const compress = '/compress';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -64,6 +66,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.review,
         builder: (context, state) => const ReviewScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.compress,
+        builder: (context, state) => const CompressScreen(),
       ),
       GoRoute(
         path: AppRoutes.result,

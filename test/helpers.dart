@@ -89,6 +89,32 @@ class FakeGalleryService implements GalleryService {
   @override
   Future<int?> fileSize(String id) async => 2 * 1024 * 1024;
 
+  bool compressionSupported = true;
+  // Outcome per video id; compressed to a quarter of the size by default.
+  final compressOutcomes = <String, CompressOutcome>{};
+  final compressedIds = <String>[];
+
+  @override
+  bool get supportsCompression => compressionSupported;
+
+  @override
+  Future<CompressResult> compressVideo(
+    String id, {
+    ValueChanged<double>? onProgress,
+  }) async {
+    compressedIds.add(id);
+    onProgress?.call(0.5);
+    onProgress?.call(1);
+    return switch (compressOutcomes[id] ?? CompressOutcome.compressed) {
+      CompressOutcome.compressed => CompressResult(
+        CompressOutcome.compressed,
+        copyId: '$id-small',
+        copyBytes: (await fileSize(id) ?? 0) ~/ 4,
+      ),
+      final outcome => CompressResult(outcome),
+    };
+  }
+
   bool favoritesSupported = true;
   // Simulates the user cancelling the favorite confirmation.
   bool cancelFavorite = false;
