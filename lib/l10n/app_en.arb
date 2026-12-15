@@ -223,5 +223,39 @@
   "restoreNone": "No earlier purchase was found.",
   "restoreDone": "Your purchase is restored",
   "homeUnlimited": "Unlimited reviews with Pro",
-  "termsOfUse": "Terms of Use"
+  "termsOfUse": "Terms of Use",
+  "swipeFavorite": "Favorite",
+  "swipeFavoriteToast": "Added to favorites list",
+  "swipeFavoriteCount": "{count, plural, =1{1 photo will be added to Favorites.} other{{count} photos will be added to Favorites.}}",
+  "@swipeFavoriteCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reviewFavoritesTitle": "Review favorites",
+  "reviewFavoritesSection": "{count, plural, =1{1 photo to add to Favorites} other{{count} photos to add to Favorites}}",
+  "@reviewFavoritesSection": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reviewFavoriteAction": "{count, plural, =1{Add 1 photo to Favorites} other{Add {count} photos to Favorites}}",
+  "@reviewFavoriteAction": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reviewFavoritesDone": "{count, plural, =1{1 photo added to Favorites} other{{count} photos added to Favorites}}",
+  "@reviewFavoritesDone": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reviewFavoritesFailed": "Couldn't add the photos to Favorites.",
+  "resultFavoritedCount": "{count, plural, =1{1 photo added to Favorites} other{{count} photos added to Favorites}}",
+  "@resultFavoritedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
 }

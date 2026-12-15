@@ -455,4 +455,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Terms of Use';
+
+  @override
+  String get swipeFavorite => 'Favorite';
+
+  @override
+  String get swipeFavoriteToast => 'Added to favorites list';
+
+  @override
+  String swipeFavoriteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos will be added to Favorites.',
+      one: '1 photo will be added to Favorites.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFavoritesTitle => 'Review favorites';
+
+  @override
+  String reviewFavoritesSection(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos to add to Favorites',
+      one: '1 photo to add to Favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewFavoriteAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count photos to Favorites',
+      one: 'Add 1 photo to Favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewFavoritesDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos added to Favorites',
+      one: '1 photo added to Favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewFavoritesFailed => 'Couldn\'t add the photos to Favorites.';
+
+  @override
+  String resultFavoritedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos added to Favorites',
+      one: '1 photo added to Favorites',
+    );
+    return '$_temp0';
+  }
 }

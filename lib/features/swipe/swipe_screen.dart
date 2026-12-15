@@ -14,6 +14,7 @@ import '../../shared/widgets/grouped_section.dart';
 import '../../shared/widgets/round_icon_button.dart';
 import '../filters/media_filter_labels.dart';
 import '../gallery/gallery_photo.dart';
+import '../gallery/gallery_service.dart';
 import '../gallery/photo_size_provider.dart';
 import 'photo_card.dart';
 import 'swipe_session.dart';
@@ -40,13 +41,15 @@ class _SwipeScreenState extends ConsumerState<SwipeScreen> {
   void _close() =>
       context.canPop() ? context.pop() : context.go(AppRoutes.home);
 
-  // Brief "Marked • 4.2 MB" feedback after a delete swipe.
+  // Brief feedback after a delete ("Marked • 4.2 MB") or favorite swipe.
   Future<void> _showMarkedToast(GalleryPhoto photo) async {
     final bytes = await ref.read(photoSizeProvider(photo.id).future);
     if (!mounted || bytes == null) return;
-    setState(
-      () => _toast = context.l10n.swipeMarkedToast(context.formatSize(bytes)),
-    );
+    _showToast(context.l10n.swipeMarkedToast(context.formatSize(bytes)));
+  }
+
+  void _showToast(String text) {
+    setState(() => _toast = text);
     _toastTimer?.cancel();
     _toastTimer = Timer(const Duration(milliseconds: 1400), () {
       if (mounted) setState(() => _toast = null);
@@ -80,6 +83,7 @@ class _SwipeScreenState extends ConsumerState<SwipeScreen> {
                   controller: _controller,
                   toast: _toast,
                   onMarked: _showMarkedToast,
+                  onFavorited: () => _showToast(l10n.swipeFavoriteToast),
                 ),
                 AsyncError() => _Message(
                   icon: Icons.error_outline_rounded,
@@ -112,7 +116,7 @@ class _TopBar extends StatelessWidget {
     final textTheme = context.theme.textTheme;
     final s = session;
     final total = s?.total ?? 0;
-    final canFinish = s != null && !s.isDone && s.toDelete.isNotEmpty;
+    final canFinish = s != null && !s.isDone && s.hasPending;
 
     return SizedBox(
       height: 56,
@@ -181,12 +185,14 @@ class _SwipeBody extends ConsumerWidget {
     required this.controller,
     required this.toast,
     required this.onMarked,
+    required this.onFavorited,
   });
 
   final SwipeSession session;
   final CardSwiperController controller;
   final String? toast;
   final ValueChanged<GalleryPhoto> onMarked;
+  final VoidCallback onFavorited;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -194,6 +200,7 @@ class _SwipeBody extends ConsumerWidget {
     final palette = context.palette;
     final notifier = ref.read(swipeSessionProvider.notifier);
     final count = session.photos.length;
+    final favorites = ref.read(galleryServiceProvider).supportsFavorites;
 
     // Card, toast and controls stay together as one centered group.
     return Column(
@@ -205,7 +212,10 @@ class _SwipeBody extends ConsumerWidget {
             children: [
               if (session.isDone)
                 Positioned.fill(
-                  child: _DoneView(markedCount: session.toDelete.length),
+                  child: _DoneView(
+                    markedCount: session.toDelete.length,
+                    favoriteCount: session.toFavorite.length,
+                  ),
                 )
               // Swiped faster than the next page arrived.
               else if (session.index >= count)
@@ -223,8 +233,11 @@ class _SwipeBody extends ConsumerWidget {
                     initialIndex: min(session.index, count - 1),
                     numberOfCardsDisplayed: min(2, count),
                     isLoop: false,
-                    allowedSwipeDirection:
-                        const AllowedSwipeDirection.symmetric(horizontal: true),
+                    allowedSwipeDirection: AllowedSwipeDirection.only(
+                      left: true,
+                      right: true,
+                      up: favorites,
+                    ),
                     backCardOffset: const Offset(0, 14),
                     scale: 0.95,
                     padding: const EdgeInsets.fromLTRB(
@@ -234,14 +247,22 @@ class _SwipeBody extends ConsumerWidget {
                       AppSpacing.lg,
                     ),
                     onSwipe: (previous, _, direction) {
-                      final delete = direction == CardSwiperDirection.left;
-                      if (delete) {
-                        HapticFeedback.mediumImpact();
-                        onMarked(session.photos[previous]);
-                      } else {
-                        HapticFeedback.lightImpact();
+                      final choice = switch (direction) {
+                        CardSwiperDirection.left => SwipeChoice.delete,
+                        CardSwiperDirection.top => SwipeChoice.favorite,
+                        _ => SwipeChoice.keep,
+                      };
+                      switch (choice) {
+                        case SwipeChoice.delete:
+                          HapticFeedback.mediumImpact();
+                          onMarked(session.photos[previous]);
+                        case SwipeChoice.favorite:
+                          HapticFeedback.mediumImpact();
+                          onFavorited();
+                        case SwipeChoice.keep:
+                          HapticFeedback.lightImpact();
                       }
-                      notifier.decide(delete: delete);
+                      notifier.decide(choice);
                       return true;
                     },
                     onUndo: (_, _, _) {
@@ -249,9 +270,11 @@ class _SwipeBody extends ConsumerWidget {
                       notifier.undo();
                       return true;
                     },
-                    cardBuilder: (context, index, dragPercent, _) => PhotoCard(
+                    cardBuilder: (context, index, dragX, dragY) => PhotoCard(
                       photo: session.photos[index],
-                      dragPercent: dragPercent,
+                      dragPercent: dragX,
+                      verticalPercent: dragY,
+                      favoriteEnabled: favorites,
                     ),
                   ),
                 ),
@@ -299,6 +322,16 @@ class _SwipeBody extends ConsumerWidget {
                         iconSize: 18,
                         onPressed: session.canUndo ? controller.undo : null,
                       ),
+                      if (favorites)
+                        RoundIconButton(
+                          icon: Icons.favorite_rounded,
+                          color: palette.favorite,
+                          tooltip: l10n.swipeFavorite,
+                          size: 42,
+                          iconSize: 18,
+                          onPressed: () =>
+                              controller.swipe(CardSwiperDirection.top),
+                        ),
                       RoundIconButton(
                         icon: Icons.check_rounded,
                         color: palette.keep,
@@ -344,9 +377,10 @@ class _Toast extends StatelessWidget {
 }
 
 class _DoneView extends StatelessWidget {
-  const _DoneView({required this.markedCount});
+  const _DoneView({required this.markedCount, required this.favoriteCount});
 
   final int markedCount;
+  final int favoriteCount;
 
   @override
   Widget build(BuildContext context) {
@@ -366,6 +400,12 @@ class _DoneView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: textTheme.bodySmall?.copyWith(fontSize: 14),
             ),
+            if (favoriteCount > 0)
+              Text(
+                context.l10n.swipeFavoriteCount(favoriteCount),
+                textAlign: TextAlign.center,
+                style: textTheme.bodySmall?.copyWith(fontSize: 14),
+              ),
           ],
         ),
       ),
@@ -382,7 +422,7 @@ class _DoneActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final marked = session.toDelete.length;
+    final marked = session.toDelete.length + session.toFavorite.length;
 
     return Column(
       mainAxisSize: MainAxisSize.min,

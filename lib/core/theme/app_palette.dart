@@ -110,6 +110,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
   Color get photoDim => AppColors.photoDim;
   Color get photoOutline => AppColors.photoOutline;
 
+  Color get favorite => AppColors.favorite;
+
   // Content on solid delete/keep fills and on the decision badge.
   Color get onSolid => AppColors.onSolid;
   Color get badge => AppColors.onSolid;

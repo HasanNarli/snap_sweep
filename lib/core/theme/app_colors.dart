@@ -26,6 +26,8 @@ abstract final class AppColors {
 
   static const delete = Color(0xFFE03838);
   static const keep = Color(0xFF10B981);
+  // Warm amber heart, apart from delete red and keep green.
+  static const favorite = Color(0xFFE8A13A);
 
   // Theme-independent overlays drawn on top of photos.
   static const onPhoto = Color(0xF2FFFFFF);

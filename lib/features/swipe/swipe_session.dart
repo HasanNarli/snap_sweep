@@ -10,12 +10,15 @@ import '../gallery/gallery_service.dart';
 import '../premium/premium_provider.dart';
 import '../quota/daily_quota.dart';
 
+// Left = delete, right = keep, up = keep and add to Favorites.
+enum SwipeChoice { keep, delete, favorite }
+
 @immutable
 class SwipeDecision {
-  const SwipeDecision(this.photo, {required this.delete});
+  const SwipeDecision(this.photo, this.choice);
 
   final GalleryPhoto photo;
-  final bool delete;
+  final SwipeChoice choice;
 }
 
 @immutable
@@ -45,9 +48,14 @@ class SwipeSession {
   int get index => decisions.length;
   bool get isDone => index >= photos.length && !hasMore;
   bool get canUndo => decisions.isNotEmpty;
-  List<GalleryPhoto> get toDelete => [
+  List<GalleryPhoto> get toDelete => _chosen(SwipeChoice.delete);
+  List<GalleryPhoto> get toFavorite => _chosen(SwipeChoice.favorite);
+  // Anything left to apply at the end of the session.
+  bool get hasPending => toDelete.isNotEmpty || toFavorite.isNotEmpty;
+
+  List<GalleryPhoto> _chosen(SwipeChoice choice) => [
     for (final decision in decisions)
-      if (decision.delete) decision.photo,
+      if (decision.choice == choice) decision.photo,
   ];
 
   SwipeSession copyWith({
@@ -165,16 +173,13 @@ class SwipeSessionNotifier extends AsyncNotifier<SwipeSession> {
     }
   }
 
-  void decide({required bool delete}) {
+  void decide(SwipeChoice choice) {
     final session = state.value;
     if (session == null || session.index >= session.photos.length) return;
     if (_countsQuota(session)) ref.read(dailyQuotaProvider.notifier).consume();
     final photo = session.photos[session.index];
     final next = session.copyWith(
-      decisions: [
-        ...session.decisions,
-        SwipeDecision(photo, delete: delete),
-      ],
+      decisions: [...session.decisions, SwipeDecision(photo, choice)],
     );
     state = AsyncData(next);
     _prefetch(next);

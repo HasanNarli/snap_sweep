@@ -811,6 +811,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Use'**
   String get termsOfUse;
+
+  /// No description provided for @swipeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get swipeFavorite;
+
+  /// No description provided for @swipeFavoriteToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to favorites list'**
+  String get swipeFavoriteToast;
+
+  /// No description provided for @swipeFavoriteCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo will be added to Favorites.} other{{count} photos will be added to Favorites.}}'**
+  String swipeFavoriteCount(int count);
+
+  /// No description provided for @reviewFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review favorites'**
+  String get reviewFavoritesTitle;
+
+  /// No description provided for @reviewFavoritesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo to add to Favorites} other{{count} photos to add to Favorites}}'**
+  String reviewFavoritesSection(int count);
+
+  /// No description provided for @reviewFavoriteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 photo to Favorites} other{Add {count} photos to Favorites}}'**
+  String reviewFavoriteAction(int count);
+
+  /// No description provided for @reviewFavoritesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo added to Favorites} other{{count} photos added to Favorites}}'**
+  String reviewFavoritesDone(int count);
+
+  /// No description provided for @reviewFavoritesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the photos to Favorites.'**
+  String get reviewFavoritesFailed;
+
+  /// No description provided for @resultFavoritedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo added to Favorites} other{{count} photos added to Favorites}}'**
+  String resultFavoritedCount(int count);
 }
 
 class _AppLocalizationsDelegate

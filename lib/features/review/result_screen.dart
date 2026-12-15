@@ -77,6 +77,11 @@ class _ResultScreenState extends State<ResultScreen> {
                 l10n.resultDeletedCount(result.photosDeleted),
                 style: textTheme.labelMedium,
               ),
+              if (result.photosFavorited > 0)
+                Text(
+                  l10n.resultFavoritedCount(result.photosFavorited),
+                  style: textTheme.labelMedium,
+                ),
               const Spacer(),
               Text(
                 l10n.resultRestoreHint,

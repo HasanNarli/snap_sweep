@@ -127,5 +127,14 @@
   "restoreNone": "Önceki bir satın alma bulunamadı.",
   "restoreDone": "Satın alman geri yüklendi",
   "homeUnlimited": "Pro ile sınırsız inceleme",
-  "termsOfUse": "Kullanım Koşulları"
+  "termsOfUse": "Kullanım Koşulları",
+  "swipeFavorite": "Favori",
+  "swipeFavoriteToast": "Favorilere eklenecek",
+  "swipeFavoriteCount": "{count} fotoğraf favorilere eklenecek.",
+  "reviewFavoritesTitle": "Favoriler",
+  "reviewFavoritesSection": "{count} fotoğraf favorilere eklenecek",
+  "reviewFavoriteAction": "{count} fotoğrafı favorilere ekle",
+  "reviewFavoritesDone": "{count} fotoğraf favorilere eklendi",
+  "reviewFavoritesFailed": "Fotoğraflar favorilere eklenemedi.",
+  "resultFavoritedCount": "{count} fotoğraf favorilere eklendi"
 }

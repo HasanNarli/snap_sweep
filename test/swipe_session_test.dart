@@ -30,15 +30,15 @@ void main() {
     await container.read(swipeSessionProvider.future);
     expect(session().photos, hasLength(5));
 
-    notifier().decide(delete: true);
-    notifier().decide(delete: false);
+    notifier().decide(SwipeChoice.delete);
+    notifier().decide(SwipeChoice.keep);
     expect(session().index, 2);
     expect(session().toDelete.map((p) => p.id), ['photo-0']);
   });
 
   test('undo restores the previous card', () async {
     await container.read(swipeSessionProvider.future);
-    notifier().decide(delete: true);
+    notifier().decide(SwipeChoice.delete);
     notifier().undo();
 
     expect(session().index, 0);
@@ -49,7 +49,7 @@ void main() {
   test('ignores decisions after the last card', () async {
     await container.read(swipeSessionProvider.future);
     for (var i = 0; i < 7; i++) {
-      notifier().decide(delete: true);
+      notifier().decide(SwipeChoice.delete);
     }
     expect(session().isDone, isTrue);
     expect(session().toDelete, hasLength(5));
@@ -59,7 +59,7 @@ void main() {
     await container.read(swipeSessionProvider.future);
     expect(gallery.thumbnailRequests, ['photo-0', 'photo-1', 'photo-2']);
 
-    notifier().decide(delete: false);
+    notifier().decide(SwipeChoice.keep);
     expect(gallery.thumbnailRequests.last, 'photo-3');
   });
 }

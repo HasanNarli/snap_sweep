@@ -20,6 +20,21 @@ class PhotoManagerGalleryService implements GalleryService {
 
   final _assets = <String, AssetEntity>{};
 
+  // Batch favorites on Android (see MainActivity.kt).
+  static const _media = MethodChannel('snapsweep/media');
+  bool _supportsFavorites = Platform.isIOS;
+
+  // Reads platform abilities once at startup.
+  Future<void> prepare() async {
+    if (!Platform.isAndroid) return;
+    try {
+      _supportsFavorites =
+          await _media.invokeMethod<bool>('supportsFavorites') ?? false;
+    } on PlatformException {
+      _supportsFavorites = false;
+    }
+  }
+
   // Videos at or above this size count as "large".
   static const largeVideoBytes = 50 * 1024 * 1024;
 
@@ -280,6 +295,40 @@ class PhotoManagerGalleryService implements GalleryService {
     final deleted = await PhotoManager.editor.deleteWithIds(ids);
     deleted.forEach(_forget);
     return deleted;
+  }
+
+  @override
+  bool get supportsFavorites => _supportsFavorites;
+
+  @override
+  Future<List<String>> favoritePhotos(List<String> ids) async {
+    if (!_supportsFavorites || ids.isEmpty) return const [];
+    final assets = [for (final id in ids) ?await _asset(id)];
+
+    if (Platform.isAndroid) {
+      final items = [
+        for (final asset in assets)
+          {'id': asset.id, 'video': asset.type == AssetType.video},
+      ];
+      final ok = await _media.invokeMethod<bool>('favorite', {'items': items});
+      return ok ?? false ? [for (final asset in assets) asset.id] : const [];
+    }
+
+    // iOS needs no confirmation; skip any asset that refuses.
+    final favorited = <String>[];
+    for (final asset in assets) {
+      try {
+        final updated = await PhotoManager.editor.darwin.favoriteAsset(
+          entity: asset,
+          favorite: true,
+        );
+        _assets[asset.id] = updated;
+        favorited.add(asset.id);
+      } on Object {
+        continue;
+      }
+    }
+    return favorited;
   }
 
   GalleryPhoto _remember(AssetEntity asset) {

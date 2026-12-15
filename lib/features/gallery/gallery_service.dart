@@ -35,6 +35,13 @@ abstract interface class GalleryService {
 
   // Shows the system confirmation; returns ids actually removed.
   Future<List<String>> deletePhotos(List<String> ids);
+
+  // iOS and Android 11+; older Android has no gallery favorites.
+  bool get supportsFavorites;
+
+  // Adds to the gallery's Favorites; Android asks once for the whole batch.
+  // Returns ids actually favorited.
+  Future<List<String>> favoritePhotos(List<String> ids);
 }
 
 // Overridden in main() with the real implementation.

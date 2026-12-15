@@ -45,7 +45,7 @@ void main() {
   test('does not use the daily quota', () async {
     await container.read(swipeSessionProvider.future);
     for (var i = 0; i < 20; i++) {
-      notifier().decide(delete: i.isEven);
+      notifier().decide(i.isEven ? SwipeChoice.delete : SwipeChoice.keep);
     }
     expect(container.read(dailyQuotaProvider).used, 0);
   });
@@ -53,7 +53,7 @@ void main() {
   test('loads the next page before running out', () async {
     await container.read(swipeSessionProvider.future);
     for (var i = 0; i < 40; i++) {
-      notifier().decide(delete: false);
+      notifier().decide(SwipeChoice.keep);
     }
     await pumpEventQueue();
     expect(gallery.pageRequests, ['0+50', '50+50']);
@@ -63,7 +63,7 @@ void main() {
   test('finishes only after the whole category', () async {
     await container.read(swipeSessionProvider.future);
     for (var i = 0; i < 120; i++) {
-      notifier().decide(delete: i < 3);
+      notifier().decide(i < 3 ? SwipeChoice.delete : SwipeChoice.keep);
       await pumpEventQueue();
     }
     expect(session().isDone, isTrue);

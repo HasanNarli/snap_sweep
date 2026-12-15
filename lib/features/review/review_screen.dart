@@ -28,12 +28,16 @@ class ReviewScreen extends ConsumerStatefulWidget {
 class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   // Photos the user chose to keep after all.
   final _kept = <String>{};
-  bool _deleting = false;
+  // Favorites the user took back.
+  final _unfavorited = <String>{};
+  bool _busy = false;
+  // Favorites are applied once, even if the delete step is cancelled.
+  int? _favorited;
 
-  void _toggle(String id) {
+  void _toggle(Set<String> set, String id) {
     HapticFeedback.selectionClick();
     setState(() {
-      if (!_kept.remove(id)) _kept.add(id);
+      if (!set.remove(id)) set.add(id);
     });
   }
 
@@ -45,12 +49,43 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     }
   });
 
-  Future<void> _delete(List<GalleryPhoto> selected) async {
+  Future<void> _apply(
+    List<GalleryPhoto> toDelete,
+    List<GalleryPhoto> toFavorite,
+  ) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
-    setState(() => _deleting = true);
+    final gallery = ref.read(galleryServiceProvider);
+    setState(() => _busy = true);
 
-    final ids = [for (final photo in selected) photo.id];
+    if (_favorited == null && toFavorite.isNotEmpty) {
+      try {
+        final done = await gallery.favoritePhotos([
+          for (final photo in toFavorite) photo.id,
+        ]);
+        if (done.isNotEmpty) _favorited = done.length;
+      } on Exception {
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.reviewFavoritesFailed)),
+        );
+      }
+      if (!mounted) return;
+    }
+    final favorited = _favorited ?? 0;
+
+    if (toDelete.isEmpty) {
+      if (favorited == 0) {
+        setState(() => _busy = false);
+        return;
+      }
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.reviewFavoritesDone(favorited))),
+      );
+      context.go(AppRoutes.home);
+      return;
+    }
+
+    final ids = [for (final photo in toDelete) photo.id];
     // Read sizes before the files are gone.
     final sizes = await Future.wait(
       ids.map((id) => ref.read(photoSizeProvider(id).future)),
@@ -59,16 +94,16 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
     List<String> deleted;
     try {
-      deleted = await ref.read(galleryServiceProvider).deletePhotos(ids);
+      deleted = await gallery.deletePhotos(ids);
     } on Exception {
       messenger.showSnackBar(SnackBar(content: Text(l10n.reviewDeleteFailed)));
-      if (mounted) setState(() => _deleting = false);
+      if (mounted) setState(() => _busy = false);
       return;
     }
     if (!mounted) return;
 
     if (deleted.isEmpty) {
-      setState(() => _deleting = false);
+      setState(() => _busy = false);
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.reviewDeleteCancelled)),
       );
@@ -83,7 +118,34 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (!mounted) return;
     context.go(
       AppRoutes.result,
-      extra: CleanupResult(photosDeleted: deleted.length, bytesFreed: freed),
+      extra: CleanupResult(
+        photosDeleted: deleted.length,
+        bytesFreed: freed,
+        photosFavorited: favorited,
+      ),
+    );
+  }
+
+  Widget _grid(List<GalleryPhoto> photos, {required bool favorite}) {
+    final skipped = favorite ? _unfavorited : _kept;
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        mainAxisSpacing: 4,
+        crossAxisSpacing: 4,
+      ),
+      itemCount: photos.length,
+      itemBuilder: (context, index) {
+        final photo = photos[index];
+        return _ReviewTile(
+          photo: photo,
+          favorite: favorite,
+          selected: !skipped.contains(photo.id),
+          onTap: _busy ? null : () => _toggle(skipped, photo.id),
+        );
+      },
     );
   }
 
@@ -92,12 +154,18 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final l10n = context.l10n;
     final palette = context.palette;
     final textTheme = context.theme.textTheme;
-    final marked =
-        ref.watch(swipeSessionProvider).value?.toDelete ??
-        const <GalleryPhoto>[];
+    final session = ref.watch(swipeSessionProvider).value;
+    final marked = session?.toDelete ?? const <GalleryPhoto>[];
+    final favorites = _favorited == null
+        ? session?.toFavorite ?? const <GalleryPhoto>[]
+        : const <GalleryPhoto>[];
     final selected = [
       for (final photo in marked)
         if (!_kept.contains(photo.id)) photo,
+    ];
+    final favoriteSelected = [
+      for (final photo in favorites)
+        if (!_unfavorited.contains(photo.id)) photo,
     ];
     final sizes = [
       for (final photo in selected)
@@ -109,12 +177,16 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final totalText = totalBytes == null
         ? null
         : context.formatSize(totalBytes);
+    final empty = marked.isEmpty && favorites.isEmpty;
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             _Header(
+              title: marked.isEmpty && favorites.isNotEmpty
+                  ? l10n.reviewFavoritesTitle
+                  : l10n.reviewTitle,
               selected: selected.length,
               total: marked.length,
               allSelected: _kept.isEmpty,
@@ -122,7 +194,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             ),
             Divider(color: palette.border.withValues(alpha: 0.6)),
             Expanded(
-              child: marked.isEmpty
+              child: empty
                   ? Center(
                       child: Text(
                         l10n.reviewEmpty,
@@ -132,28 +204,18 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                   : ListView(
                       padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
                       children: [
-                        _Summary(selected: selected.length, size: totalText),
-                        GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 3,
-                                mainAxisSpacing: 4,
-                                crossAxisSpacing: 4,
-                              ),
-                          itemCount: marked.length,
-                          itemBuilder: (context, index) {
-                            final photo = marked[index];
-                            return _ReviewTile(
-                              photo: photo,
-                              selected: !_kept.contains(photo.id),
-                              onTap: _deleting ? null : () => _toggle(photo.id),
-                            );
-                          },
-                        ),
-                        const SizedBox(height: AppSpacing.page),
-                        const _TrashNote(),
+                        if (marked.isNotEmpty) ...[
+                          _Summary(selected: selected.length, size: totalText),
+                          _grid(marked, favorite: false),
+                        ],
+                        if (favorites.isNotEmpty) ...[
+                          _FavoritesSummary(count: favoriteSelected.length),
+                          _grid(favorites, favorite: true),
+                        ],
+                        if (marked.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.page),
+                          const _TrashNote(),
+                        ],
                         const SizedBox(height: AppSpacing.sm),
                         Text(
                           l10n.reviewHint,
@@ -166,7 +228,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                       ],
                     ),
             ),
-            if (marked.isNotEmpty)
+            if (!empty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.md,
@@ -176,14 +238,14 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                 ),
                 child: _ActionPanel(
                   selectedCount: selected.length,
+                  favoriteCount: favoriteSelected.length,
                   size: totalText,
-                  deleting: _deleting,
-                  onDelete: selected.isEmpty || _deleting
+                  busy: _busy,
+                  onApply:
+                      (selected.isEmpty && favoriteSelected.isEmpty) || _busy
                       ? null
-                      : () => _delete(selected),
-                  onKeepAll: _deleting
-                      ? null
-                      : () => context.go(AppRoutes.home),
+                      : () => _apply(selected, favoriteSelected),
+                  onKeepAll: _busy ? null : () => context.go(AppRoutes.home),
                 ),
               ),
           ],
@@ -195,12 +257,14 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
 class _Header extends StatelessWidget {
   const _Header({
+    required this.title,
     required this.selected,
     required this.total,
     required this.allSelected,
     required this.onToggleAll,
   });
 
+  final String title;
   final int selected;
   final int total;
   final bool allSelected;
@@ -231,14 +295,15 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(l10n.reviewTitle, style: textTheme.titleMedium),
-                  Text(
-                    l10n.reviewSelectedOf(selected, total),
-                    style: textTheme.labelMedium?.copyWith(
-                      fontSize: 11,
-                      color: palette.tertiaryLabel,
+                  Text(title, style: textTheme.titleMedium),
+                  if (total > 0)
+                    Text(
+                      l10n.reviewSelectedOf(selected, total),
+                      style: textTheme.labelMedium?.copyWith(
+                        fontSize: 11,
+                        color: palette.tertiaryLabel,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -300,24 +365,55 @@ class _Summary extends StatelessWidget {
   }
 }
 
+class _FavoritesSummary extends StatelessWidget {
+  const _FavoritesSummary({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 20, 6, 12),
+      child: Row(
+        children: [
+          Icon(Icons.favorite_rounded, size: 12, color: palette.favorite),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              context.l10n.reviewFavoritesSection(count),
+              style: context.theme.textTheme.bodyMedium?.copyWith(fontSize: 13),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ReviewTile extends ConsumerWidget {
   const _ReviewTile({
     required this.photo,
     required this.selected,
     required this.onTap,
+    this.favorite = false,
   });
 
   final GalleryPhoto photo;
   final bool selected;
   final VoidCallback? onTap;
+  // Favorite tiles show a heart and no size.
+  final bool favorite;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = context.palette;
     final bytes = ref.watch(photoSizeProvider(photo.id)).value;
-    final label = selected
-        ? (bytes == null ? null : context.formatSize(bytes))
-        : context.l10n.reviewKept;
+    final label = !selected
+        ? context.l10n.reviewKept
+        : favorite || bytes == null
+        ? null
+        : context.formatSize(bytes);
 
     return GestureDetector(
       onTap: onTap,
@@ -344,12 +440,12 @@ class _ReviewTile extends ConsumerWidget {
                       width: 20,
                       height: 20,
                       decoration: BoxDecoration(
-                        color: palette.delete,
+                        color: favorite ? palette.favorite : palette.delete,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        Icons.check_rounded,
-                        size: 13,
+                        favorite ? Icons.favorite_rounded : Icons.check_rounded,
+                        size: 12,
                         color: palette.onSolid,
                       ),
                     )
@@ -448,28 +544,37 @@ class _TrashNote extends StatelessWidget {
 class _ActionPanel extends StatelessWidget {
   const _ActionPanel({
     required this.selectedCount,
+    required this.favoriteCount,
     required this.size,
-    required this.deleting,
-    required this.onDelete,
+    required this.busy,
+    required this.onApply,
     required this.onKeepAll,
   });
 
   final int selectedCount;
+  final int favoriteCount;
   final String? size;
-  final bool deleting;
-  final VoidCallback? onDelete;
+  final bool busy;
+  // Adds favorites, then deletes; one button for both.
+  final VoidCallback? onApply;
   final VoidCallback? onKeepAll;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final palette = context.palette;
-    final label = selectedCount == 0
+    // Only favorites left: the button turns neutral.
+    final favoritesOnly = selectedCount == 0 && favoriteCount > 0;
+    final label = favoritesOnly
+        ? l10n.reviewFavoriteAction(favoriteCount)
+        : selectedCount == 0
         ? l10n.reviewNothingSelected
         : [
             l10n.reviewDeleteAction(selectedCount),
             if (size != null) '($size)',
           ].join(' ');
+    final background = favoritesOnly ? palette.cta : palette.delete;
+    final foreground = favoritesOnly ? palette.onCta : palette.onSolid;
 
     // No drop shadow: it would show through the translucent panel.
     return Frosted(
@@ -482,23 +587,28 @@ class _ActionPanel extends StatelessWidget {
         children: [
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: palette.delete,
-              foregroundColor: palette.onSolid,
+              backgroundColor: background,
+              foregroundColor: foreground,
               minimumSize: const Size.fromHeight(48),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
             ),
-            onPressed: onDelete,
-            icon: deleting
+            onPressed: onApply,
+            icon: busy
                 ? SizedBox.square(
                     dimension: 18,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: palette.onSolid,
+                      color: foreground,
                     ),
                   )
-                : const Icon(Icons.delete_outline_rounded, size: 18),
+                : Icon(
+                    favoritesOnly
+                        ? Icons.favorite_rounded
+                        : Icons.delete_outline_rounded,
+                    size: 18,
+                  ),
             label: Text(label),
           ),
           TextButton(

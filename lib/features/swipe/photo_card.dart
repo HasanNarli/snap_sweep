@@ -12,19 +12,42 @@ import '../gallery/gallery_photo.dart';
 import '../gallery/photo_size_provider.dart';
 
 class PhotoCard extends StatelessWidget {
-  const PhotoCard({super.key, required this.photo, required this.dragPercent});
+  const PhotoCard({
+    super.key,
+    required this.photo,
+    required this.dragPercent,
+    this.verticalPercent = 0,
+    this.favoriteEnabled = false,
+  });
 
   final GalleryPhoto photo;
 
   // -100..100 from the swiper; negative means dragging left (delete).
   final int dragPercent;
+  // -100..100; negative means dragging up (favorite).
+  final int verticalPercent;
+  final bool favoriteEnabled;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final progress = (dragPercent.abs() / 100).clamp(0.0, 1.0);
-    final deleting = dragPercent < 0;
-    final tint = deleting ? palette.delete : palette.keep;
+    final favoriting =
+        favoriteEnabled &&
+        verticalPercent < 0 &&
+        verticalPercent.abs() > dragPercent.abs();
+    final active = favoriting ? verticalPercent : dragPercent;
+    final progress = (active.abs() / 100).clamp(0.0, 1.0);
+    final deleting = !favoriting && dragPercent < 0;
+    final tint = favoriting
+        ? palette.favorite
+        : deleting
+        ? palette.delete
+        : palette.keep;
+    final icon = favoriting
+        ? Icons.favorite_rounded
+        : deleting
+        ? Icons.delete_outline_rounded
+        : Icons.check_rounded;
 
     return Container(
       decoration: BoxDecoration(
@@ -41,19 +64,14 @@ class PhotoCard extends StatelessWidget {
           // Soft top/bottom scrim so the pill stays readable.
           DecoratedBox(decoration: BoxDecoration(gradient: palette.photoScrim)),
           // Decision wash + badge while dragging.
-          if (dragPercent != 0) ...[
+          if (active != 0) ...[
             ColoredBox(color: tint.withValues(alpha: progress * 0.25)),
             Center(
               child: Opacity(
                 opacity: progress,
                 child: Transform.scale(
                   scale: 0.6 + 0.4 * progress,
-                  child: _DecisionBadge(
-                    icon: deleting
-                        ? Icons.delete_outline_rounded
-                        : Icons.check_rounded,
-                    color: tint,
-                  ),
+                  child: _DecisionBadge(icon: icon, color: tint),
                 ),
               ),
             ),

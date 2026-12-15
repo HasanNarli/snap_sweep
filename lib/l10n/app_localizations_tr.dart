@@ -418,4 +418,41 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get termsOfUse => 'Kullanım Koşulları';
+
+  @override
+  String get swipeFavorite => 'Favori';
+
+  @override
+  String get swipeFavoriteToast => 'Favorilere eklenecek';
+
+  @override
+  String swipeFavoriteCount(int count) {
+    return '$count fotoğraf favorilere eklenecek.';
+  }
+
+  @override
+  String get reviewFavoritesTitle => 'Favoriler';
+
+  @override
+  String reviewFavoritesSection(int count) {
+    return '$count fotoğraf favorilere eklenecek';
+  }
+
+  @override
+  String reviewFavoriteAction(int count) {
+    return '$count fotoğrafı favorilere ekle';
+  }
+
+  @override
+  String reviewFavoritesDone(int count) {
+    return '$count fotoğraf favorilere eklendi';
+  }
+
+  @override
+  String get reviewFavoritesFailed => 'Fotoğraflar favorilere eklenemedi.';
+
+  @override
+  String resultFavoritedCount(int count) {
+    return '$count fotoğraf favorilere eklendi';
+  }
 }

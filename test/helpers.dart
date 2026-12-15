@@ -89,6 +89,21 @@ class FakeGalleryService implements GalleryService {
   @override
   Future<int?> fileSize(String id) async => 2 * 1024 * 1024;
 
+  bool favoritesSupported = true;
+  // Simulates the user cancelling the favorite confirmation.
+  bool cancelFavorite = false;
+  final favoritedIds = <String>[];
+
+  @override
+  bool get supportsFavorites => favoritesSupported;
+
+  @override
+  Future<List<String>> favoritePhotos(List<String> ids) async {
+    if (cancelFavorite) return const [];
+    favoritedIds.addAll(ids);
+    return ids;
+  }
+
   // Simulates the user cancelling the system dialog.
   bool cancelDelete = false;
   final deletedIds = <String>[];

@@ -17,6 +17,7 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final prefs = await SharedPreferences.getInstance();
   final gallery = PhotoManagerGalleryService();
+  await gallery.prepare();
   final access = await gallery.checkAccess();
   final purchases = RevenueCatPurchaseService();
   await purchases.init();
