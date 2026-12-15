@@ -719,7 +719,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallCategoriesHint.
   ///
   /// In en, this message translates to:
-  /// **'Screenshots, videos, recordings, dates'**
+  /// **'WhatsApp, screenshots, videos, dates'**
   String get paywallCategoriesHint;
 
   /// No description provided for @planYearly.
@@ -865,6 +865,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 photo added to Favorites} other{{count} photos added to Favorites}}'**
   String resultFavoritedCount(int count);
+
+  /// No description provided for @categoryWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get categoryWhatsApp;
+
+  /// No description provided for @categoryWhatsAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and videos from your chats'**
+  String get categoryWhatsAppHint;
 }
 
 class _AppLocalizationsDelegate

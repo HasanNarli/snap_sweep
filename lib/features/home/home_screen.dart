@@ -421,6 +421,7 @@ class _SmartCategories extends ConsumerWidget {
   const _SmartCategories();
 
   static const _icons = {
+    MediaCategory.whatsapp: Icons.chat_bubble_outline_rounded,
     MediaCategory.screenshots: Icons.smartphone_rounded,
     MediaCategory.largeVideos: Icons.movie_outlined,
     MediaCategory.screenRecordings: Icons.radio_button_checked_rounded,

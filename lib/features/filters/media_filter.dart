@@ -1,7 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show DateTimeRange;
 
-enum MediaCategory { screenshots, largeVideos, screenRecordings, dateRange }
+// Home lists them in this order.
+enum MediaCategory {
+  whatsapp,
+  screenshots,
+  largeVideos,
+  screenRecordings,
+  dateRange,
+}
 
 // What a premium session swipes through; null means the free daily mix.
 @immutable

@@ -112,7 +112,7 @@
   "paywallUnlimited": "Sınırsız temizlik",
   "paywallUnlimitedHint": "Günlük sınır yok",
   "paywallCategories": "Akıllı kategoriler",
-  "paywallCategoriesHint": "Ekran görüntüsü, video, kayıt ve tarih",
+  "paywallCategoriesHint": "WhatsApp, ekran görüntüsü, video ve tarih",
   "planYearly": "Yıllık",
   "planYearlyHint": "Yılda bir kez ödenir",
   "planPerMonth": "Aylık {price}, yıllık ödenir",
@@ -136,5 +136,7 @@
   "reviewFavoriteAction": "{count} fotoğrafı favorilere ekle",
   "reviewFavoritesDone": "{count} fotoğraf favorilere eklendi",
   "reviewFavoritesFailed": "Fotoğraflar favorilere eklenemedi.",
-  "resultFavoritedCount": "{count} fotoğraf favorilere eklendi"
+  "resultFavoritedCount": "{count} fotoğraf favorilere eklendi",
+  "categoryWhatsApp": "WhatsApp",
+  "categoryWhatsAppHint": "Sohbetlerden gelen fotoğraf ve videolar"
 }

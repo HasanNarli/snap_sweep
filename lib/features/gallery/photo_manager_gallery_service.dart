@@ -155,6 +155,8 @@ class PhotoManagerGalleryService implements GalleryService {
 
   Future<AssetPathEntity?> _path(MediaFilter filter) async {
     switch (filter.category) {
+      case MediaCategory.whatsapp:
+        return _whatsApp();
       case MediaCategory.screenshots:
         return _smartAlbum(
           RequestType.image,
@@ -185,6 +187,38 @@ class PhotoManagerGalleryService implements GalleryService {
       case MediaCategory.largeVideos:
         throw StateError('Large videos are scanned, not a single album');
     }
+  }
+
+  // Photos and videos received or sent on WhatsApp (Business included).
+  Future<AssetPathEntity?> _whatsApp() async {
+    if (Platform.isIOS) {
+      // Filled only when WhatsApp's "Save to Photos" is on.
+      final paths = await PhotoManager.getAssetPathList(
+        hasAll: false,
+        type: RequestType.common,
+        filterOption: _oldestFirst,
+        pathFilterOption: const PMPathFilter(
+          darwin: PMDarwinPathFilter(
+            type: [PMDarwinAssetCollectionType.album],
+            subType: [PMDarwinAssetCollectionSubtype.albumRegular],
+          ),
+        ),
+      );
+      return paths
+          .where((path) => path.name.toLowerCase().startsWith('whatsapp'))
+          .firstOrNull;
+    }
+    // Android keeps them in several folders (Images, Video, Sent...);
+    // one path filter gathers all of them, oldest first.
+    final paths = await PhotoManager.getAssetPathList(
+      onlyAll: true,
+      type: RequestType.common,
+      filterOption: CustomFilter.sql(
+        where: "_data LIKE '%/WhatsApp%'",
+        orderBy: [OrderByItem.asc(CustomColumns.android.createDate)],
+      ),
+    );
+    return paths.firstOrNull;
   }
 
   Future<AssetPathEntity?> _smartAlbum(

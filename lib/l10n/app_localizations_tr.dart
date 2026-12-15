@@ -369,7 +369,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallCategories => 'Akıllı kategoriler';
 
   @override
-  String get paywallCategoriesHint => 'Ekran görüntüsü, video, kayıt ve tarih';
+  String get paywallCategoriesHint =>
+      'WhatsApp, ekran görüntüsü, video ve tarih';
 
   @override
   String get planYearly => 'Yıllık';
@@ -455,4 +456,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String resultFavoritedCount(int count) {
     return '$count fotoğraf favorilere eklendi';
   }
+
+  @override
+  String get categoryWhatsApp => 'WhatsApp';
+
+  @override
+  String get categoryWhatsAppHint => 'Sohbetlerden gelen fotoğraf ve videolar';
 }

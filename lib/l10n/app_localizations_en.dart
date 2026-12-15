@@ -405,7 +405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallCategories => 'Smart categories';
 
   @override
-  String get paywallCategoriesHint => 'Screenshots, videos, recordings, dates';
+  String get paywallCategoriesHint => 'WhatsApp, screenshots, videos, dates';
 
   @override
   String get planYearly => 'Yearly';
@@ -522,4 +522,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get categoryWhatsApp => 'WhatsApp';
+
+  @override
+  String get categoryWhatsAppHint => 'Photos and videos from your chats';
 }

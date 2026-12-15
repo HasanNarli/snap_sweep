@@ -203,7 +203,7 @@
   "paywallUnlimited": "Unlimited cleaning",
   "paywallUnlimitedHint": "No daily limit",
   "paywallCategories": "Smart categories",
-  "paywallCategoriesHint": "Screenshots, videos, recordings, dates",
+  "paywallCategoriesHint": "WhatsApp, screenshots, videos, dates",
   "planYearly": "Yearly",
   "planYearlyHint": "Billed once a year",
   "planPerMonth": "{price} per month, billed yearly",
@@ -257,5 +257,7 @@
     "placeholders": {
       "count": { "type": "int" }
     }
-  }
+  },
+  "categoryWhatsApp": "WhatsApp",
+  "categoryWhatsAppHint": "Photos and videos from your chats"
 }
