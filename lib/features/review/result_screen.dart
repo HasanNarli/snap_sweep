@@ -79,6 +79,12 @@ class _ResultScreenState extends State<ResultScreen> {
                     : l10n.resultDeletedCount(result.photosDeleted),
                 style: textTheme.labelMedium,
               ),
+              if (result.album case final album?
+                  when result.photosAddedToAlbum > 0)
+                Text(
+                  l10n.albumDone(result.photosAddedToAlbum, album),
+                  style: textTheme.labelMedium,
+                ),
               if (result.photosFavorited > 0)
                 Text(
                   l10n.resultFavoritedCount(result.photosFavorited),

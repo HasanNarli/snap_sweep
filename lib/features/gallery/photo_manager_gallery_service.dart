@@ -378,6 +378,65 @@ class PhotoManagerGalleryService implements GalleryService {
     return favorited;
   }
 
+  // Same requirement as favorites: Android 11 batch MediaStore requests.
+  @override
+  bool get supportsAlbums => _supportsFavorites;
+
+  Future<List<AssetPathEntity>> _userAlbums() => PhotoManager.getAssetPathList(
+    hasAll: false,
+    type: RequestType.common,
+    pathFilterOption: const PMPathFilter(
+      darwin: PMDarwinPathFilter(
+        type: [PMDarwinAssetCollectionType.album],
+        subType: [PMDarwinAssetCollectionSubtype.albumRegular],
+      ),
+    ),
+  );
+
+  @override
+  Future<List<String>> albumNames() async {
+    if (!Platform.isIOS) return const [];
+    return [for (final album in await _userAlbums()) album.name];
+  }
+
+  @override
+  Future<int> addToAlbum(String name, List<String> ids) async {
+    final title = name.trim();
+    if (!supportsAlbums || title.isEmpty || ids.isEmpty) return 0;
+    final assets = [for (final id in ids) ?await _asset(id)];
+
+    if (Platform.isAndroid) {
+      // Folder names can't hold path separators.
+      final folder = title.replaceAll(RegExp(r'[\\/:*?"<>|]'), ' ').trim();
+      final moved = await PhotoManager.editor.android.moveAssetsToPath(
+        entities: assets,
+        targetPath: 'Pictures/$folder',
+      );
+      return moved ? assets.length : 0;
+    }
+
+    // Reuse an album with the same name instead of making a twin.
+    final existing = (await _userAlbums())
+        .where((album) => album.name == title)
+        .firstOrNull;
+    final album =
+        existing ?? await PhotoManager.editor.darwin.createAlbum(title);
+    if (album == null) return 0;
+    var added = 0;
+    for (final asset in assets) {
+      try {
+        await PhotoManager.editor.copyAssetToPath(
+          asset: asset,
+          pathEntity: album,
+        );
+        added++;
+      } on Object {
+        continue;
+      }
+    }
+    return added;
+  }
+
   // iOS TestFlight installs carry a sandbox receipt; Android has no TestFlight.
   Future<bool> isTestFlight() async {
     if (!Platform.isIOS) return false;

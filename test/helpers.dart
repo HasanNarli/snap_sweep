@@ -89,6 +89,23 @@ class FakeGalleryService implements GalleryService {
   @override
   Future<int?> fileSize(String id) async => 2 * 1024 * 1024;
 
+  bool albumsSupported = true;
+  List<String> existingAlbums = const ['Summer'];
+  // Album name -> photo ids added to it.
+  final albums = <String, List<String>>{};
+
+  @override
+  bool get supportsAlbums => albumsSupported;
+
+  @override
+  Future<List<String>> albumNames() async => existingAlbums;
+
+  @override
+  Future<int> addToAlbum(String name, List<String> ids) async {
+    (albums[name] ??= []).addAll(ids);
+    return ids.length;
+  }
+
   bool compressionSupported = true;
   // Outcome per video id; compressed to a quarter of the size by default.
   final compressOutcomes = <String, CompressOutcome>{};

@@ -50,6 +50,11 @@ class SwipeSession {
   bool get canUndo => decisions.isNotEmpty;
   List<GalleryPhoto> get toDelete => _chosen(SwipeChoice.delete);
   List<GalleryPhoto> get toFavorite => _chosen(SwipeChoice.favorite);
+  // Everything not deleted (kept or favorited): what an album can collect.
+  List<GalleryPhoto> get kept => [
+    for (final decision in decisions)
+      if (decision.choice != SwipeChoice.delete) decision.photo,
+  ];
   // Anything left to apply at the end of the session.
   bool get hasPending => toDelete.isNotEmpty || toFavorite.isNotEmpty;
 

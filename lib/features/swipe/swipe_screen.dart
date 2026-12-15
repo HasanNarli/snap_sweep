@@ -413,16 +413,19 @@ class _DoneView extends StatelessWidget {
   }
 }
 
-class _DoneActions extends StatelessWidget {
+class _DoneActions extends ConsumerWidget {
   const _DoneActions({required this.session, required this.controller});
 
   final SwipeSession session;
   final CardSwiperController controller;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final marked = session.toDelete.length + session.toFavorite.length;
+    final pending = session.toDelete.length + session.toFavorite.length;
+    // Kept photos can still go into an album from review.
+    final albums = ref.read(galleryServiceProvider).supportsAlbums;
+    final marked = pending > 0 || !albums ? pending : session.kept.length;
 
     return Column(
       mainAxisSize: MainAxisSize.min,

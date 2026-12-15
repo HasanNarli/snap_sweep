@@ -8,6 +8,7 @@ import '../../core/extensions/context_x.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/widgets/frosted.dart';
+import '../../shared/widgets/grouped_section.dart';
 import '../../shared/widgets/photo_thumbnail.dart';
 import '../../shared/widgets/round_icon_button.dart';
 import '../filters/category_summary_provider.dart';
@@ -16,6 +17,7 @@ import '../gallery/gallery_service.dart';
 import '../gallery/photo_size_provider.dart';
 import '../stats/cleanup_stats.dart';
 import '../swipe/swipe_session.dart';
+import 'album_sheet.dart';
 import 'cleanup_result.dart';
 
 class ReviewScreen extends ConsumerStatefulWidget {
@@ -33,6 +35,15 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   bool _busy = false;
   // Favorites are applied once, even if the delete step is cancelled.
   int? _favorited;
+  // Album for the kept photos, chosen by the user; filled in once.
+  String? _album;
+  int? _albumAdded;
+
+  Future<void> _pickAlbum() async {
+    final name = await showAlbumSheet(context, initial: _album);
+    if (name == null || !mounted) return;
+    setState(() => _album = name.isEmpty ? null : name);
+  }
 
   void _toggle(Set<String> set, String id) {
     HapticFeedback.selectionClick();
@@ -52,6 +63,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   Future<void> _apply(
     List<GalleryPhoto> toDelete,
     List<GalleryPhoto> toFavorite,
+    List<GalleryPhoto> toAlbum,
   ) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
@@ -73,13 +85,36 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     }
     final favorited = _favorited ?? 0;
 
+    final album = _album;
+    if (album != null && _albumAdded == null && toAlbum.isNotEmpty) {
+      try {
+        final added = await gallery.addToAlbum(album, [
+          for (final photo in toAlbum) photo.id,
+        ]);
+        if (added > 0) _albumAdded = added;
+      } on Exception {
+        // Reported below like a cancelled confirmation.
+      }
+      if (!mounted) return;
+      if (_albumAdded == null) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.albumFailed)));
+      }
+    }
+    final albumAdded = _albumAdded ?? 0;
+
     if (toDelete.isEmpty) {
-      if (favorited == 0) {
+      if (favorited == 0 && albumAdded == 0) {
         setState(() => _busy = false);
         return;
       }
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.reviewFavoritesDone(favorited))),
+        SnackBar(
+          content: Text(
+            albumAdded > 0
+                ? l10n.albumDone(albumAdded, album!)
+                : l10n.reviewFavoritesDone(favorited),
+          ),
+        ),
       );
       context.go(AppRoutes.home);
       return;
@@ -122,6 +157,8 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         photosDeleted: deleted.length,
         bytesFreed: freed,
         photosFavorited: favorited,
+        photosAddedToAlbum: albumAdded,
+        album: album,
       ),
     );
   }
@@ -177,16 +214,47 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     final totalText = totalBytes == null
         ? null
         : context.formatSize(totalBytes);
-    final empty = marked.isEmpty && favorites.isEmpty;
+    final keptPhotos = _albumAdded == null
+        ? session?.kept ?? const <GalleryPhoto>[]
+        : const <GalleryPhoto>[];
+    final albums = ref.read(galleryServiceProvider).supportsAlbums;
+    final album = albums && keptPhotos.isNotEmpty ? _album : null;
+    final empty =
+        marked.isEmpty && favorites.isEmpty && (!albums || keptPhotos.isEmpty);
+
+    final String actionLabel;
+    var destructive = false;
+    IconData actionIcon = Icons.delete_outline_rounded;
+    if (selected.isNotEmpty) {
+      destructive = true;
+      actionLabel = [
+        l10n.reviewDeleteAction(selected.length),
+        if (totalText != null) '($totalText)',
+      ].join(' ');
+    } else if (favoriteSelected.isNotEmpty) {
+      actionIcon = Icons.favorite_rounded;
+      actionLabel = l10n.reviewFavoriteAction(favoriteSelected.length);
+    } else if (album != null) {
+      actionIcon = Icons.photo_album_outlined;
+      actionLabel = l10n.albumAction(keptPhotos.length, album);
+    } else {
+      destructive = true;
+      actionLabel = l10n.reviewNothingSelected;
+    }
+    final canApply =
+        !_busy &&
+        (selected.isNotEmpty || favoriteSelected.isNotEmpty || album != null);
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
             _Header(
-              title: marked.isEmpty && favorites.isNotEmpty
+              title: marked.isNotEmpty
+                  ? l10n.reviewTitle
+                  : favorites.isNotEmpty
                   ? l10n.reviewFavoritesTitle
-                  : l10n.reviewTitle,
+                  : l10n.reviewKeptTitle,
               selected: selected.length,
               total: marked.length,
               allSelected: _kept.isEmpty,
@@ -211,6 +279,26 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                         if (favorites.isNotEmpty) ...[
                           _FavoritesSummary(count: favoriteSelected.length),
                           _grid(favorites, favorite: true),
+                        ],
+                        if (albums && keptPhotos.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.page),
+                          GroupedSection(
+                            children: [
+                              GroupedRow(
+                                icon: Icons.photo_album_outlined,
+                                title: album == null
+                                    ? l10n.albumAdd
+                                    : l10n.albumChosen(
+                                        keptPhotos.length,
+                                        album,
+                                      ),
+                                subtitle: album == null
+                                    ? l10n.albumKeptHint(keptPhotos.length)
+                                    : null,
+                                onTap: _busy ? null : _pickAlbum,
+                              ),
+                            ],
+                          ),
                         ],
                         if (marked.isNotEmpty) ...[
                           const SizedBox(height: AppSpacing.page),
@@ -237,14 +325,17 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                   AppSpacing.sm,
                 ),
                 child: _ActionPanel(
-                  selectedCount: selected.length,
-                  favoriteCount: favoriteSelected.length,
-                  size: totalText,
+                  label: actionLabel,
+                  icon: actionIcon,
+                  destructive: destructive,
                   busy: _busy,
-                  onApply:
-                      (selected.isEmpty && favoriteSelected.isEmpty) || _busy
-                      ? null
-                      : () => _apply(selected, favoriteSelected),
+                  onApply: canApply
+                      ? () => _apply(
+                          selected,
+                          favoriteSelected,
+                          album == null ? const [] : keptPhotos,
+                        )
+                      : null,
                   onKeepAll: _busy ? null : () => context.go(AppRoutes.home),
                 ),
               ),
@@ -543,17 +634,18 @@ class _TrashNote extends StatelessWidget {
 
 class _ActionPanel extends StatelessWidget {
   const _ActionPanel({
-    required this.selectedCount,
-    required this.favoriteCount,
-    required this.size,
+    required this.label,
+    required this.icon,
+    required this.destructive,
     required this.busy,
     required this.onApply,
     required this.onKeepAll,
   });
 
-  final int selectedCount;
-  final int favoriteCount;
-  final String? size;
+  final String label;
+  final IconData icon;
+  // Red when it deletes; ink when it only favorites or files into an album.
+  final bool destructive;
   final bool busy;
   // Adds favorites, then deletes; one button for both.
   final VoidCallback? onApply;
@@ -563,18 +655,8 @@ class _ActionPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final palette = context.palette;
-    // Only favorites left: the button turns neutral.
-    final favoritesOnly = selectedCount == 0 && favoriteCount > 0;
-    final label = favoritesOnly
-        ? l10n.reviewFavoriteAction(favoriteCount)
-        : selectedCount == 0
-        ? l10n.reviewNothingSelected
-        : [
-            l10n.reviewDeleteAction(selectedCount),
-            if (size != null) '($size)',
-          ].join(' ');
-    final background = favoritesOnly ? palette.cta : palette.delete;
-    final foreground = favoritesOnly ? palette.onCta : palette.onSolid;
+    final background = destructive ? palette.delete : palette.cta;
+    final foreground = destructive ? palette.onSolid : palette.onCta;
 
     // No drop shadow: it would show through the translucent panel.
     return Frosted(
@@ -603,12 +685,7 @@ class _ActionPanel extends StatelessWidget {
                       color: foreground,
                     ),
                   )
-                : Icon(
-                    favoritesOnly
-                        ? Icons.favorite_rounded
-                        : Icons.delete_outline_rounded,
-                    size: 18,
-                  ),
+                : Icon(icon, size: 18),
             label: Text(label),
           ),
           TextButton(

@@ -530,4 +530,53 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallCompressHint => 'Silmeden yer aç';
+
+  @override
+  String get albumAdd => 'Albüme ekle';
+
+  @override
+  String albumKeptHint(int count) {
+    return 'Tuttuğun $count fotoğraf';
+  }
+
+  @override
+  String albumChosen(int count, String name) {
+    return '$count fotoğraf → $name';
+  }
+
+  @override
+  String get albumSheetHint => 'Bir albüm seç ya da yeni bir ad yaz.';
+
+  @override
+  String get albumSheetField => 'Albüm adı';
+
+  @override
+  String get albumSheetExample => 'ör. Kapadokya 2026';
+
+  @override
+  String albumSheetAndroidNote(String name) {
+    return 'Android\'de fotoğraflar Pictures/$name klasörüne taşınır.';
+  }
+
+  @override
+  String get albumSheetDone => 'Tamam';
+
+  @override
+  String get albumRemove => 'Albüme ekleme';
+
+  @override
+  String albumAction(int count, String name) {
+    return '$count fotoğrafı $name albümüne ekle';
+  }
+
+  @override
+  String albumDone(int count, String name) {
+    return '$count fotoğraf $name albümüne eklendi';
+  }
+
+  @override
+  String get albumFailed => 'Fotoğraflar albüme eklenemedi.';
+
+  @override
+  String get reviewKeptTitle => 'Tutulanlar';
 }

@@ -308,5 +308,46 @@
     }
   },
   "paywallCompress": "Video compression",
-  "paywallCompressHint": "Free up space without deleting"
+  "paywallCompressHint": "Free up space without deleting",
+  "albumAdd": "Add to an album",
+  "albumKeptHint": "{count, plural, =1{The photo you kept} other{The {count} photos you kept}}",
+  "@albumKeptHint": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "albumChosen": "{count, plural, =1{1 photo} other{{count} photos}} → {name}",
+  "@albumChosen": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "albumSheetHint": "Pick an album or name a new one.",
+  "albumSheetField": "Album name",
+  "albumSheetExample": "e.g. Lisbon 2026",
+  "albumSheetAndroidNote": "On Android the photos move into Pictures/{name}.",
+  "@albumSheetAndroidNote": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "albumSheetDone": "Done",
+  "albumRemove": "Don't add to an album",
+  "albumAction": "{count, plural, =1{Add 1 photo to {name}} other{Add {count} photos to {name}}}",
+  "@albumAction": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "albumDone": "{count, plural, =1{1 photo added to {name}} other{{count} photos added to {name}}}",
+  "@albumDone": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "name": { "type": "String" }
+    }
+  },
+  "albumFailed": "Couldn't add the photos to the album.",
+  "reviewKeptTitle": "Kept photos"
 }

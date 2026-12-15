@@ -985,6 +985,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free up space without deleting'**
   String get paywallCompressHint;
+
+  /// No description provided for @albumAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to an album'**
+  String get albumAdd;
+
+  /// No description provided for @albumKeptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The photo you kept} other{The {count} photos you kept}}'**
+  String albumKeptHint(int count);
+
+  /// No description provided for @albumChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}} → {name}'**
+  String albumChosen(int count, String name);
+
+  /// No description provided for @albumSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an album or name a new one.'**
+  String get albumSheetHint;
+
+  /// No description provided for @albumSheetField.
+  ///
+  /// In en, this message translates to:
+  /// **'Album name'**
+  String get albumSheetField;
+
+  /// No description provided for @albumSheetExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Lisbon 2026'**
+  String get albumSheetExample;
+
+  /// No description provided for @albumSheetAndroidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android the photos move into Pictures/{name}.'**
+  String albumSheetAndroidNote(String name);
+
+  /// No description provided for @albumSheetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get albumSheetDone;
+
+  /// No description provided for @albumRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t add to an album'**
+  String get albumRemove;
+
+  /// No description provided for @albumAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 photo to {name}} other{Add {count} photos to {name}}}'**
+  String albumAction(int count, String name);
+
+  /// No description provided for @albumDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo added to {name}} other{{count} photos added to {name}}}'**
+  String albumDone(int count, String name);
+
+  /// No description provided for @albumFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the photos to the album.'**
+  String get albumFailed;
+
+  /// No description provided for @reviewKeptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept photos'**
+  String get reviewKeptTitle;
 }
 
 class _AppLocalizationsDelegate

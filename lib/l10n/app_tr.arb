@@ -156,5 +156,18 @@
   "compressKeepOriginals": "Orijinalleri tut",
   "resultCompressedCount": "{count} video sıkıştırıldı",
   "paywallCompress": "Video sıkıştırma",
-  "paywallCompressHint": "Silmeden yer aç"
+  "paywallCompressHint": "Silmeden yer aç",
+  "albumAdd": "Albüme ekle",
+  "albumKeptHint": "Tuttuğun {count} fotoğraf",
+  "albumChosen": "{count} fotoğraf → {name}",
+  "albumSheetHint": "Bir albüm seç ya da yeni bir ad yaz.",
+  "albumSheetField": "Albüm adı",
+  "albumSheetExample": "ör. Kapadokya 2026",
+  "albumSheetAndroidNote": "Android'de fotoğraflar Pictures/{name} klasörüne taşınır.",
+  "albumSheetDone": "Tamam",
+  "albumRemove": "Albüme ekleme",
+  "albumAction": "{count} fotoğrafı {name} albümüne ekle",
+  "albumDone": "{count} fotoğraf {name} albümüne eklendi",
+  "albumFailed": "Fotoğraflar albüme eklenemedi.",
+  "reviewKeptTitle": "Tutulanlar"
 }

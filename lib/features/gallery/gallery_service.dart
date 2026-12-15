@@ -56,6 +56,16 @@ abstract interface class GalleryService {
   // Returns ids actually favorited.
   Future<List<String>> favoritePhotos(List<String> ids);
 
+  // iOS and Android 11+.
+  bool get supportsAlbums;
+
+  // Names of the user's own albums, for suggestions (iOS only).
+  Future<List<String>> albumNames();
+
+  // iOS links photos into the album (no copies); Android moves them into
+  // Pictures/<name> after one system confirmation. Returns how many made it.
+  Future<int> addToAlbum(String name, List<String> ids);
+
   // iOS and Android 10+.
   bool get supportsCompression;
 

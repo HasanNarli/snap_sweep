@@ -620,4 +620,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallCompressHint => 'Free up space without deleting';
+
+  @override
+  String get albumAdd => 'Add to an album';
+
+  @override
+  String albumKeptHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count photos you kept',
+      one: 'The photo you kept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String albumChosen(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0 → $name';
+  }
+
+  @override
+  String get albumSheetHint => 'Pick an album or name a new one.';
+
+  @override
+  String get albumSheetField => 'Album name';
+
+  @override
+  String get albumSheetExample => 'e.g. Lisbon 2026';
+
+  @override
+  String albumSheetAndroidNote(String name) {
+    return 'On Android the photos move into Pictures/$name.';
+  }
+
+  @override
+  String get albumSheetDone => 'Done';
+
+  @override
+  String get albumRemove => 'Don\'t add to an album';
+
+  @override
+  String albumAction(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count photos to $name',
+      one: 'Add 1 photo to $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String albumDone(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos added to $name',
+      one: '1 photo added to $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get albumFailed => 'Couldn\'t add the photos to the album.';
+
+  @override
+  String get reviewKeptTitle => 'Kept photos';
 }

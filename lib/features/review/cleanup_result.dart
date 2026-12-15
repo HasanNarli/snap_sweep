@@ -7,6 +7,8 @@ class CleanupResult {
     required this.bytesFreed,
     this.photosFavorited = 0,
     this.videosCompressed = 0,
+    this.photosAddedToAlbum = 0,
+    this.album,
   });
 
   final int photosDeleted;
@@ -14,4 +16,6 @@ class CleanupResult {
   final int photosFavorited;
   // Set after video compression; then photosDeleted counts the originals.
   final int videosCompressed;
+  final int photosAddedToAlbum;
+  final String? album;
 }
