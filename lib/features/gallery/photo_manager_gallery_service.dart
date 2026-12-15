@@ -378,6 +378,16 @@ class PhotoManagerGalleryService implements GalleryService {
     return favorited;
   }
 
+  // iOS TestFlight installs carry a sandbox receipt; Android has no TestFlight.
+  Future<bool> isTestFlight() async {
+    if (!Platform.isIOS) return false;
+    try {
+      return await _media.invokeMethod<bool>('isTestFlight') ?? false;
+    } on PlatformException {
+      return false;
+    }
+  }
+
   @override
   bool get supportsCompression => _supportsCompression;
 

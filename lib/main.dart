@@ -8,6 +8,7 @@ import 'core/storage/preferences.dart';
 import 'features/gallery/gallery_access_provider.dart';
 import 'features/gallery/gallery_service.dart';
 import 'features/gallery/photo_manager_gallery_service.dart';
+import 'features/premium/premium_provider.dart';
 import 'features/premium/purchase_service.dart';
 import 'features/premium/revenuecat_purchase_service.dart';
 
@@ -19,6 +20,7 @@ Future<void> main() async {
   final gallery = PhotoManagerGalleryService();
   await gallery.prepare();
   final access = await gallery.checkAccess();
+  final testFlight = await gallery.isTestFlight();
   final purchases = RevenueCatPurchaseService();
   await purchases.init();
 
@@ -29,6 +31,7 @@ Future<void> main() async {
         galleryServiceProvider.overrideWithValue(gallery),
         initialGalleryAccessProvider.overrideWithValue(access),
         purchaseServiceProvider.overrideWithValue(purchases),
+        testFlightProvider.overrideWithValue(testFlight),
       ],
       child: const SnapSweepApp(),
     ),

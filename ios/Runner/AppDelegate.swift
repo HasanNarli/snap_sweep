@@ -35,6 +35,9 @@ final class MediaChannel {
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self else { return }
       switch call.method {
+      case "isTestFlight":
+        // TestFlight (and sandbox) installs; App Store installs say "receipt".
+        result(Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt")
       case "compressVideo":
         let args = call.arguments as? [String: Any] ?? [:]
         guard let id = args["id"] as? String else {

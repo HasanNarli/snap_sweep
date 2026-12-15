@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/config/app_config.dart';
 import 'purchase_service.dart';
 
+// True when installed from TestFlight; overridden in main().
+final testFlightProvider = Provider<bool>((ref) => false);
+
 // Whether premium features are unlocked. Starts locked and updates once the
 // store answers, so launch never waits on the network.
 final premiumProvider = NotifierProvider<PremiumNotifier, bool>(
@@ -17,6 +20,7 @@ class PremiumNotifier extends Notifier<bool> {
   bool build() {
     // Test flag from env/local.json; release builds ignore it.
     if (AppConfig.forcePremium && !kReleaseMode) return true;
+    if (AppConfig.testerPro && ref.read(testFlightProvider)) return true;
 
     final service = ref.read(purchaseServiceProvider);
     final subscription = service.premiumChanges.listen(_set);

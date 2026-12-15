@@ -78,5 +78,5 @@ Tick the box when a phase is done.
 - Design: Google Stitch → Figma; if a Figma link is given, read it via Figma MCP and implement in Flutter.
 - Bundle ID: `com.hasannarli.snapsweep` (iOS and Android)
 - Website: `docs/` served by GitHub Pages at https://hasannarli.github.io/snap_sweep/ (support, privacy policy, terms; TR + EN on one page each). The app links to it via `AppConfig`; support email `AppConfig.supportEmail`.
-- Build flags: `env/local.json` (git-ignored; template `env/local.example.json`) via `--dart-define-from-file`. `FORCE_PREMIUM: true` unlocks premium in debug/profile builds; release builds ignore it. VS Code launch configs in `.vscode/launch.json` pass the file.
+- Build flags: `env/local.json` (git-ignored; template `env/local.example.json`) via `--dart-define-from-file`. `FORCE_PREMIUM: true` unlocks premium in debug/profile builds; release builds ignore it. For TestFlight, build with `--dart-define=TESTER_PRO=true`: Pro unlocks only when iOS reports a TestFlight install (sandbox receipt), so the same build stays locked if sent to the App Store. VS Code launch configs in `.vscode/launch.json` pass the file.
 - Claude Code permissions: safe shared rules in `.claude/settings.json` (destructive git commands denied); broad personal allows go in the git-ignored `.claude/settings.local.json`.
