@@ -20,6 +20,7 @@ import '../gallery/gallery_service.dart';
 import '../gallery/photo_size_provider.dart';
 import '../review/cleanup_result.dart';
 import '../stats/cleanup_stats.dart';
+import '../viewer/media_viewer.dart';
 
 const _largeVideos = MediaFilter(MediaCategory.largeVideos);
 
@@ -42,8 +43,8 @@ class CompressScreen extends ConsumerStatefulWidget {
 }
 
 class _CompressScreenState extends ConsumerState<CompressScreen> {
-  // Videos left out by the user.
-  final _skipped = <String>{};
+  // Nothing is picked up front; the user chooses what to compress.
+  final _picked = <String>{};
   final _results = <String, CompressResult>{};
   _Phase _phase = _Phase.select;
   String? _current;
@@ -53,7 +54,7 @@ class _CompressScreenState extends ConsumerState<CompressScreen> {
 
   List<GalleryPhoto> _selected(List<GalleryPhoto> videos) => [
     for (final video in videos)
-      if (!_skipped.contains(video.id)) video,
+      if (_picked.contains(video.id)) video,
   ];
 
   List<String> get _compressedIds => [
@@ -188,12 +189,12 @@ class _CompressScreenState extends ConsumerState<CompressScreen> {
                             _VideoRow(
                               video: video,
                               selectable: _phase == _Phase.select,
-                              selected: !_skipped.contains(video.id),
+                              selected: _picked.contains(video.id),
                               progress: video.id == _current ? _progress : null,
                               result: _results[video.id],
                               onTap: () => setState(() {
-                                if (!_skipped.remove(video.id)) {
-                                  _skipped.add(video.id);
+                                if (!_picked.remove(video.id)) {
+                                  _picked.add(video.id);
                                 }
                               }),
                             ),
@@ -239,7 +240,11 @@ class _CompressScreenState extends ConsumerState<CompressScreen> {
           FilledButton.icon(
             onPressed: selected.isEmpty ? null : () => _run(selected),
             icon: const Icon(Icons.compress_rounded, size: 18),
-            label: Text(l10n.compressAction(selected.length)),
+            label: Text(
+              selected.isEmpty
+                  ? l10n.compressPick
+                  : l10n.compressAction(selected.length),
+            ),
           ),
         ];
       case _Phase.running:
@@ -404,6 +409,8 @@ class _VideoRow extends ConsumerWidget {
 
     return InkWell(
       onTap: selectable ? onTap : null,
+      // Long press plays the video.
+      onLongPress: () => showMediaViewer(context, video),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(

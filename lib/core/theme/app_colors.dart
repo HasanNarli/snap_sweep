@@ -29,6 +29,9 @@ abstract final class AppColors {
   // Warm amber heart, apart from delete red and keep green.
   static const favorite = Color(0xFFE8A13A);
 
+  // Full-screen photo/video viewer, same in light and dark.
+  static const viewerBackground = Color(0xFF000000);
+
   // Theme-independent overlays drawn on top of photos.
   static const onPhoto = Color(0xF2FFFFFF);
   static const onPhotoSecondary = Color(0xCCFFFFFF);

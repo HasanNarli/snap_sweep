@@ -477,6 +477,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compressEmpty => '50 MB üstü video yok';
 
   @override
+  String get compressPick => 'Sıkıştırılacak videoları seç';
+
+  @override
   String compressAction(int count) {
     return '$count videoyu sıkıştır';
   }
@@ -530,6 +533,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallCompressHint => 'Silmeden yer aç';
+
+  @override
+  String get viewerFailed => 'Açılamadı';
+
+  @override
+  String get favoritesName => 'Favoriler';
+
+  @override
+  String swipeUpTarget(String name) {
+    return 'Yukarı: $name';
+  }
+
+  @override
+  String swipeAlbumToast(String name) {
+    return '$name albümüne eklenecek';
+  }
+
+  @override
+  String get albumUseFavorites => 'Albüm yerine favorilere ekle';
 
   @override
   String get albumAdd => 'Albüme ekle';

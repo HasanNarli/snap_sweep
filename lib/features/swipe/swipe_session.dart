@@ -10,7 +10,7 @@ import '../gallery/gallery_service.dart';
 import '../premium/premium_provider.dart';
 import '../quota/daily_quota.dart';
 
-// Left = delete, right = keep, up = keep and add to Favorites.
+// Left = delete, right = keep, up = keep and add to Favorites (or the chosen album).
 enum SwipeChoice { keep, delete, favorite }
 
 @immutable
@@ -29,6 +29,7 @@ class SwipeSession {
     this.quotaExhausted = false,
     this.filter,
     this.knownTotal,
+    this.upAlbum,
   });
 
   // Loaded so far; filtered sessions grow page by page.
@@ -42,6 +43,8 @@ class SwipeSession {
   final MediaFilter? filter;
   // Category size; null when every photo is loaded up front.
   final int? knownTotal;
+  // Album that up-swipes go to; null means Favorites.
+  final String? upAlbum;
 
   int get total => knownTotal ?? photos.length;
   bool get hasMore => photos.length < total;
@@ -66,11 +69,13 @@ class SwipeSession {
   SwipeSession copyWith({
     List<GalleryPhoto>? photos,
     List<SwipeDecision>? decisions,
+    String? Function()? upAlbum,
   }) => SwipeSession(
     photos: photos ?? this.photos,
     decisions: decisions ?? this.decisions,
     filter: filter,
     knownTotal: knownTotal,
+    upAlbum: upAlbum == null ? this.upAlbum : upAlbum(),
   );
 }
 
@@ -158,6 +163,7 @@ class SwipeSessionNotifier extends AsyncNotifier<SwipeSession> {
                 decisions: current.decisions,
                 filter: filter,
                 knownTotal: current.photos.length,
+                upAlbum: current.upAlbum,
               )
             : current.copyWith(photos: [...current.photos, ...more]),
       );
@@ -189,6 +195,13 @@ class SwipeSessionNotifier extends AsyncNotifier<SwipeSession> {
     state = AsyncData(next);
     _prefetch(next);
     _loadMoreIfNeeded(next);
+  }
+
+  // Where up-swiped photos go when the session is applied; null is Favorites.
+  void setUpAlbum(String? name) {
+    final session = state.value;
+    if (session == null) return;
+    state = AsyncData(session.copyWith(upAlbum: () => name));
   }
 
   void undo() {

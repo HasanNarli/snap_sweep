@@ -109,6 +109,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   Color get onPhotoGlassLight => AppColors.lightLabel;
   Color get photoDim => AppColors.photoDim;
   Color get photoOutline => AppColors.photoOutline;
+  Color get viewerBackground => AppColors.viewerBackground;
 
   Color get favorite => AppColors.favorite;
 

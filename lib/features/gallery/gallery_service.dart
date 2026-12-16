@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -45,6 +47,12 @@ abstract interface class GalleryService {
 
   Future<Uint8List?> thumbnail(String id, int size);
   Future<int?> fileSize(String id);
+
+  // Uncropped image at up to maxSide on its long side, for the full-screen viewer.
+  Future<Uint8List?> fullImage(String id, {int maxSide = 2048});
+
+  // Local file of a video for playback; downloads from iCloud when needed.
+  Future<File?> videoFile(String id);
 
   // Shows the system confirmation; returns ids actually removed.
   Future<List<String>> deletePhotos(List<String> ids);

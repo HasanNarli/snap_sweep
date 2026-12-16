@@ -264,6 +264,7 @@
   "compressHint": "Free up space without deleting",
   "compressIntro": "Large videos are re-encoded on your phone, at up to 1080p. Each copy keeps its date and place; originals stay until you delete them.",
   "compressEmpty": "No videos over 50 MB",
+  "compressPick": "Select videos to compress",
   "compressAction": "{count, plural, =1{Compress 1 video} other{Compress {count} videos}}",
   "@compressAction": {
     "placeholders": {
@@ -309,6 +310,13 @@
   },
   "paywallCompress": "Video compression",
   "paywallCompressHint": "Free up space without deleting",
+  "viewerFailed": "Couldn't open this",
+  "favoritesName": "Favorites",
+  "swipeUpTarget": "Up: {name}",
+  "@swipeUpTarget": { "placeholders": { "name": { "type": "String" } } },
+  "swipeAlbumToast": "Will be added to {name}",
+  "@swipeAlbumToast": { "placeholders": { "name": { "type": "String" } } },
+  "albumUseFavorites": "Add to Favorites instead",
   "albumAdd": "Add to an album",
   "albumKeptHint": "{count, plural, =1{The photo you kept} other{The {count} photos you kept}}",
   "@albumKeptHint": {

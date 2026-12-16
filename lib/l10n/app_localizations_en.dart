@@ -542,6 +542,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressEmpty => 'No videos over 50 MB';
 
   @override
+  String get compressPick => 'Select videos to compress';
+
+  @override
   String compressAction(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -619,6 +622,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallCompressHint => 'Free up space without deleting';
+
+  @override
+  String get viewerFailed => 'Couldn\'t open this';
+
+  @override
+  String get favoritesName => 'Favorites';
+
+  @override
+  String swipeUpTarget(String name) {
+    return 'Up: $name';
+  }
+
+  @override
+  String swipeAlbumToast(String name) {
+    return 'Will be added to $name';
+  }
+
+  @override
+  String get albumUseFavorites => 'Add to Favorites instead';
 
   @override
   String get albumAdd => 'Add to an album';

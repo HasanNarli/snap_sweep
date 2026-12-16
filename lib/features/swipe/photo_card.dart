@@ -18,6 +18,7 @@ class PhotoCard extends StatelessWidget {
     required this.dragPercent,
     this.verticalPercent = 0,
     this.favoriteEnabled = false,
+    this.toAlbum = false,
   });
 
   final GalleryPhoto photo;
@@ -27,6 +28,8 @@ class PhotoCard extends StatelessWidget {
   // -100..100; negative means dragging up (favorite).
   final int verticalPercent;
   final bool favoriteEnabled;
+  // Up goes to an album instead of Favorites.
+  final bool toAlbum;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +47,9 @@ class PhotoCard extends StatelessWidget {
         ? palette.delete
         : palette.keep;
     final icon = favoriting
-        ? Icons.favorite_rounded
+        ? toAlbum
+              ? Icons.photo_album_rounded
+              : Icons.favorite_rounded
         : deleting
         ? Icons.delete_outline_rounded
         : Icons.check_rounded;

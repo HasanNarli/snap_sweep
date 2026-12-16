@@ -317,6 +317,30 @@ class PhotoManagerGalleryService implements GalleryService {
   }
 
   @override
+  Future<Uint8List?> fullImage(String id, {int maxSide = 2048}) async {
+    final asset = await _asset(id);
+    if (asset == null) return null;
+    final w = asset.orientatedWidth, h = asset.orientatedHeight;
+    if (w <= 0 || h <= 0) {
+      return asset.thumbnailDataWithSize(ThumbnailSize.square(maxSide));
+    }
+    final scale = min(1.0, maxSide / max(w, h));
+    return asset.thumbnailDataWithSize(
+      ThumbnailSize((w * scale).round(), (h * scale).round()),
+      quality: 90,
+    );
+  }
+
+  @override
+  Future<File?> videoFile(String id) async {
+    try {
+      return await (await _asset(id))?.loadFile();
+    } on Exception {
+      return null;
+    }
+  }
+
+  @override
   Future<int?> fileSize(String id) async {
     try {
       return await (await _asset(id))?.fileSize;

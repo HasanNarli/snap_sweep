@@ -17,6 +17,7 @@ import '../gallery/gallery_service.dart';
 import '../gallery/photo_size_provider.dart';
 import '../stats/cleanup_stats.dart';
 import '../swipe/swipe_session.dart';
+import '../viewer/media_viewer.dart';
 import 'album_sheet.dart';
 import 'cleanup_result.dart';
 
@@ -62,13 +63,23 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 
   Future<void> _apply(
     List<GalleryPhoto> toDelete,
-    List<GalleryPhoto> toFavorite,
-    List<GalleryPhoto> toAlbum,
+    List<GalleryPhoto> favoritePhotos,
+    List<GalleryPhoto> albumPhotos,
   ) async {
+    var toFavorite = favoritePhotos;
+    var toAlbum = albumPhotos;
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final gallery = ref.read(galleryServiceProvider);
     setState(() => _busy = true);
+
+    final upAlbum = ref.read(swipeSessionProvider).value?.upAlbum;
+    if (upAlbum != null) {
+      // Up-swipes were sent to an album: they take the album step below.
+      _album = upAlbum;
+      toAlbum = toFavorite;
+      toFavorite = const [];
+    }
 
     if (_favorited == null && toFavorite.isNotEmpty) {
       try {
@@ -163,7 +174,11 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     );
   }
 
-  Widget _grid(List<GalleryPhoto> photos, {required bool favorite}) {
+  Widget _grid(
+    List<GalleryPhoto> photos, {
+    required bool favorite,
+    String? album,
+  }) {
     final skipped = favorite ? _unfavorited : _kept;
     return GridView.builder(
       shrinkWrap: true,
@@ -179,6 +194,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         return _ReviewTile(
           photo: photo,
           favorite: favorite,
+          toAlbum: album != null,
           selected: !skipped.contains(photo.id),
           onTap: _busy ? null : () => _toggle(skipped, photo.id),
         );
@@ -218,9 +234,15 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         ? session?.kept ?? const <GalleryPhoto>[]
         : const <GalleryPhoto>[];
     final albums = ref.read(galleryServiceProvider).supportsAlbums;
-    final album = albums && keptPhotos.isNotEmpty ? _album : null;
+    // Up-swipes sent to an album; then the kept-photos album row is hidden.
+    final upAlbum = session?.upAlbum;
+    final album = albums && keptPhotos.isNotEmpty && upAlbum == null
+        ? _album
+        : null;
     final empty =
-        marked.isEmpty && favorites.isEmpty && (!albums || keptPhotos.isEmpty);
+        marked.isEmpty &&
+        favorites.isEmpty &&
+        (!albums || keptPhotos.isEmpty || upAlbum != null);
 
     final String actionLabel;
     var destructive = false;
@@ -232,8 +254,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         if (totalText != null) '($totalText)',
       ].join(' ');
     } else if (favoriteSelected.isNotEmpty) {
-      actionIcon = Icons.favorite_rounded;
-      actionLabel = l10n.reviewFavoriteAction(favoriteSelected.length);
+      actionIcon = upAlbum == null
+          ? Icons.favorite_rounded
+          : Icons.photo_album_outlined;
+      actionLabel = upAlbum == null
+          ? l10n.reviewFavoriteAction(favoriteSelected.length)
+          : l10n.albumAction(favoriteSelected.length, upAlbum);
     } else if (album != null) {
       actionIcon = Icons.photo_album_outlined;
       actionLabel = l10n.albumAction(keptPhotos.length, album);
@@ -253,7 +279,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
               title: marked.isNotEmpty
                   ? l10n.reviewTitle
                   : favorites.isNotEmpty
-                  ? l10n.reviewFavoritesTitle
+                  ? upAlbum ?? l10n.reviewFavoritesTitle
                   : l10n.reviewKeptTitle,
               selected: selected.length,
               total: marked.length,
@@ -277,10 +303,15 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                           _grid(marked, favorite: false),
                         ],
                         if (favorites.isNotEmpty) ...[
-                          _FavoritesSummary(count: favoriteSelected.length),
-                          _grid(favorites, favorite: true),
+                          _FavoritesSummary(
+                            count: favoriteSelected.length,
+                            album: upAlbum,
+                          ),
+                          _grid(favorites, favorite: true, album: upAlbum),
                         ],
-                        if (albums && keptPhotos.isNotEmpty) ...[
+                        if (albums &&
+                            keptPhotos.isNotEmpty &&
+                            upAlbum == null) ...[
                           const SizedBox(height: AppSpacing.page),
                           GroupedSection(
                             children: [
@@ -457,9 +488,11 @@ class _Summary extends StatelessWidget {
 }
 
 class _FavoritesSummary extends StatelessWidget {
-  const _FavoritesSummary({required this.count});
+  const _FavoritesSummary({required this.count, this.album});
 
   final int count;
+  // Set when up-swipes go to this album instead of Favorites.
+  final String? album;
 
   @override
   Widget build(BuildContext context) {
@@ -468,11 +501,17 @@ class _FavoritesSummary extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(6, 20, 6, 12),
       child: Row(
         children: [
-          Icon(Icons.favorite_rounded, size: 12, color: palette.favorite),
+          Icon(
+            album == null ? Icons.favorite_rounded : Icons.photo_album_rounded,
+            size: 12,
+            color: palette.favorite,
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              context.l10n.reviewFavoritesSection(count),
+              album == null
+                  ? context.l10n.reviewFavoritesSection(count)
+                  : context.l10n.albumChosen(count, album!),
               style: context.theme.textTheme.bodyMedium?.copyWith(fontSize: 13),
             ),
           ),
@@ -488,13 +527,15 @@ class _ReviewTile extends ConsumerWidget {
     required this.selected,
     required this.onTap,
     this.favorite = false,
+    this.toAlbum = false,
   });
 
   final GalleryPhoto photo;
   final bool selected;
   final VoidCallback? onTap;
-  // Favorite tiles show a heart and no size.
+  // Favorite tiles show a heart (an album icon with toAlbum) and no size.
   final bool favorite;
+  final bool toAlbum;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -508,6 +549,8 @@ class _ReviewTile extends ConsumerWidget {
 
     return GestureDetector(
       onTap: onTap,
+      // Tap toggles; long press shows the whole photo.
+      onLongPress: () => showMediaViewer(context, photo),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppRadius.xs),
         child: Stack(
@@ -535,7 +578,11 @@ class _ReviewTile extends ConsumerWidget {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        favorite ? Icons.favorite_rounded : Icons.check_rounded,
+                        favorite
+                            ? toAlbum
+                                  ? Icons.photo_album_rounded
+                                  : Icons.favorite_rounded
+                            : Icons.check_rounded,
                         size: 12,
                         color: palette.onSolid,
                       ),

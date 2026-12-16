@@ -902,6 +902,12 @@ abstract class AppLocalizations {
   /// **'No videos over 50 MB'**
   String get compressEmpty;
 
+  /// No description provided for @compressPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Select videos to compress'**
+  String get compressPick;
+
   /// No description provided for @compressAction.
   ///
   /// In en, this message translates to:
@@ -985,6 +991,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free up space without deleting'**
   String get paywallCompressHint;
+
+  /// No description provided for @viewerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this'**
+  String get viewerFailed;
+
+  /// No description provided for @favoritesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesName;
+
+  /// No description provided for @swipeUpTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Up: {name}'**
+  String swipeUpTarget(String name);
+
+  /// No description provided for @swipeAlbumToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be added to {name}'**
+  String swipeAlbumToast(String name);
+
+  /// No description provided for @albumUseFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Favorites instead'**
+  String get albumUseFavorites;
 
   /// No description provided for @albumAdd.
   ///

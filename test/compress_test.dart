@@ -43,11 +43,19 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> pick(WidgetTester tester, List<int> days) async {
+    for (final day in days) {
+      await tester.tap(find.textContaining('Mar $day'));
+      await tester.pumpAndSettle();
+    }
+  }
+
   testWidgets('compresses, then deletes the originals', (tester) async {
     final gallery = galleryWithVideos();
     await openHome(tester, gallery);
     await openCompress(tester);
-    expect(find.text('Compress 3 videos'), findsOneWidget);
+    expect(find.text('Select videos to compress'), findsOneWidget);
+    await pick(tester, [1, 2, 3]);
 
     await tester.tap(find.text('Compress 3 videos'));
     await tester.pumpAndSettle();
@@ -68,6 +76,7 @@ void main() {
       ..compressOutcomes['video-2'] = CompressOutcome.failed;
     await openHome(tester, gallery);
     await openCompress(tester);
+    await pick(tester, [1, 2, 3]);
     await tester.tap(find.text('Compress 3 videos'));
     await tester.pumpAndSettle();
 
@@ -78,13 +87,12 @@ void main() {
     expect(gallery.deletedIds, ['video-0']);
   });
 
-  testWidgets('a skipped video is left alone', (tester) async {
+  testWidgets('only picked videos are compressed', (tester) async {
     final gallery = galleryWithVideos();
     await openHome(tester, gallery);
     await openCompress(tester);
 
-    await tester.tap(find.textContaining('Mar 2'));
-    await tester.pumpAndSettle();
+    await pick(tester, [1, 2, 3, 2]);
     await tester.tap(find.text('Compress 2 videos'));
     await tester.pumpAndSettle();
     expect(gallery.compressedIds, ['video-0', 'video-2']);
@@ -94,6 +102,7 @@ void main() {
     final gallery = galleryWithVideos();
     await openHome(tester, gallery);
     await openCompress(tester);
+    await pick(tester, [1, 2, 3]);
     await tester.tap(find.text('Compress 3 videos'));
     await tester.pumpAndSettle();
 
@@ -112,6 +121,7 @@ void main() {
     }
     await openHome(tester, gallery);
     await openCompress(tester);
+    await pick(tester, [1, 2, 3]);
     await tester.tap(find.text('Compress 3 videos'));
     await tester.pumpAndSettle();
 

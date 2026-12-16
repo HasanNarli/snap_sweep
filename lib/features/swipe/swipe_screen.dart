@@ -18,6 +18,8 @@ import '../filters/media_filter_labels.dart';
 import '../gallery/gallery_photo.dart';
 import '../gallery/gallery_service.dart';
 import '../gallery/photo_size_provider.dart';
+import '../review/album_sheet.dart';
+import '../viewer/media_viewer.dart';
 import 'photo_card.dart';
 import 'swipe_session.dart';
 
@@ -85,7 +87,11 @@ class _SwipeScreenState extends ConsumerState<SwipeScreen> {
                   controller: _controller,
                   toast: _toast,
                   onMarked: _showMarkedToast,
-                  onFavorited: () => _showToast(l10n.swipeFavoriteToast),
+                  onFavorited: () => _showToast(
+                    value.upAlbum == null
+                        ? l10n.swipeFavoriteToast
+                        : l10n.swipeAlbumToast(value.upAlbum!),
+                  ),
                 ),
                 AsyncError() => _Message(
                   icon: Icons.error_outline_rounded,
@@ -202,7 +208,10 @@ class _SwipeBody extends ConsumerWidget {
     final palette = context.palette;
     final notifier = ref.read(swipeSessionProvider.notifier);
     final count = session.photos.length;
-    final favorites = ref.read(galleryServiceProvider).supportsFavorites;
+    final gallery = ref.read(galleryServiceProvider);
+    final album = session.upAlbum;
+    // Up adds to Favorites, or to the album picked in the up-target pill.
+    final favorites = gallery.supportsFavorites || album != null;
 
     // Card, toast and controls stay together as one centered group.
     return Column(
@@ -217,6 +226,7 @@ class _SwipeBody extends ConsumerWidget {
                   child: _DoneView(
                     markedCount: session.toDelete.length,
                     favoriteCount: session.toFavorite.length,
+                    album: album,
                   ),
                 )
               // Swiped faster than the next page arrived.
@@ -281,12 +291,18 @@ class _SwipeBody extends ConsumerWidget {
                           AppConfig.cardThumbnailSize,
                         );
                       }
-                      return PhotoCard(
-                        key: ValueKey(session.photos[index].id),
-                        photo: session.photos[index],
-                        dragPercent: dragX,
-                        verticalPercent: dragY,
-                        favoriteEnabled: favorites,
+                      final photo = session.photos[index];
+                      return GestureDetector(
+                        // Tap shows the whole photo (the card crops it).
+                        onTap: () => showMediaViewer(context, photo),
+                        child: PhotoCard(
+                          key: ValueKey(photo.id),
+                          photo: photo,
+                          toAlbum: album != null,
+                          dragPercent: dragX,
+                          verticalPercent: dragY,
+                          favoriteEnabled: favorites,
+                        ),
                       );
                     },
                   ),
@@ -295,15 +311,26 @@ class _SwipeBody extends ConsumerWidget {
             ],
           ),
         ),
-        // "Marked • 4.2 MB" slot between the card and the controls.
+        // Up-target pill, briefly replaced by "Marked • 4.2 MB" toasts.
         SizedBox(
           height: 28,
-          child: IgnorePointer(
-            child: AnimatedOpacity(
-              opacity: toast == null ? 0 : 1,
-              duration: const Duration(milliseconds: 200),
-              child: Center(child: _Toast(text: toast ?? '')),
-            ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (!session.isDone && gallery.supportsAlbums)
+                AnimatedOpacity(
+                  opacity: toast == null ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: _UpTarget(album: album),
+                ),
+              IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: toast == null ? 0 : 1,
+                  duration: const Duration(milliseconds: 200),
+                  child: _Toast(text: toast ?? ''),
+                ),
+              ),
+            ],
           ),
         ),
         Padding(
@@ -337,9 +364,11 @@ class _SwipeBody extends ConsumerWidget {
                       ),
                       if (favorites)
                         RoundIconButton(
-                          icon: Icons.favorite_rounded,
+                          icon: album == null
+                              ? Icons.favorite_rounded
+                              : Icons.photo_album_rounded,
                           color: palette.favorite,
-                          tooltip: l10n.swipeFavorite,
+                          tooltip: album ?? l10n.swipeFavorite,
                           size: 42,
                           iconSize: 18,
                           onPressed: () =>
@@ -389,11 +418,73 @@ class _Toast extends StatelessWidget {
   }
 }
 
+// "↑ Favorites ▾": where up-swipes go; tap to pick or create an album.
+class _UpTarget extends ConsumerWidget {
+  const _UpTarget({required this.album});
+
+  final String? album;
+
+  Future<void> _pick(BuildContext context, WidgetRef ref) async {
+    final name = await showAlbumSheet(
+      context,
+      initial: album,
+      removeLabel: context.l10n.albumUseFavorites,
+    );
+    if (name == null) return;
+    ref
+        .read(swipeSessionProvider.notifier)
+        .setUpAlbum(name.isEmpty ? null : name);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final palette = context.palette;
+    final textTheme = context.theme.textTheme;
+    return TextButton.icon(
+      onPressed: () => _pick(context, ref),
+      style: TextButton.styleFrom(
+        foregroundColor: palette.secondaryLabel,
+        minimumSize: const Size(0, 28),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+      ),
+      icon: Icon(
+        album == null ? Icons.favorite_rounded : Icons.photo_album_rounded,
+        size: 14,
+        color: palette.favorite,
+      ),
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.swipeUpTarget(album ?? l10n.favoritesName),
+            style: textTheme.labelMedium?.copyWith(
+              color: palette.secondaryLabel,
+            ),
+          ),
+          Icon(
+            Icons.expand_more_rounded,
+            size: 16,
+            color: palette.tertiaryLabel,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _DoneView extends StatelessWidget {
-  const _DoneView({required this.markedCount, required this.favoriteCount});
+  const _DoneView({
+    required this.markedCount,
+    required this.favoriteCount,
+    this.album,
+  });
 
   final int markedCount;
   final int favoriteCount;
+  final String? album;
 
   @override
   Widget build(BuildContext context) {
@@ -415,7 +506,9 @@ class _DoneView extends StatelessWidget {
             ),
             if (favoriteCount > 0)
               Text(
-                context.l10n.swipeFavoriteCount(favoriteCount),
+                album == null
+                    ? context.l10n.swipeFavoriteCount(favoriteCount)
+                    : context.l10n.albumChosen(favoriteCount, album!),
                 textAlign: TextAlign.center,
                 style: textTheme.bodySmall?.copyWith(fontSize: 14),
               ),

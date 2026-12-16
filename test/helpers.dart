@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
@@ -88,6 +89,24 @@ class FakeGalleryService implements GalleryService {
 
   @override
   Future<int?> fileSize(String id) async => 2 * 1024 * 1024;
+
+  // Every full-image request, in order.
+  final fullImageRequests = <String>[];
+
+  @override
+  Future<Uint8List?> fullImage(String id, {int maxSide = 2048}) async {
+    fullImageRequests.add(id);
+    return null;
+  }
+
+  // Every video-file request, in order.
+  final videoFileRequests = <String>[];
+
+  @override
+  Future<File?> videoFile(String id) async {
+    videoFileRequests.add(id);
+    return null;
+  }
 
   bool albumsSupported = true;
   List<String> existingAlbums = const ['Summer'];

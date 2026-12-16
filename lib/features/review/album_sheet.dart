@@ -6,11 +6,16 @@ import '../../core/theme/app_spacing.dart';
 import '../gallery/gallery_service.dart';
 
 // The album's name; '' to drop the album, null when dismissed.
-Future<String?> showAlbumSheet(BuildContext context, {String? initial}) {
+// removeLabel names the drop action (default: "Don't add to an album").
+Future<String?> showAlbumSheet(
+  BuildContext context, {
+  String? initial,
+  String? removeLabel,
+}) {
   return showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
-    builder: (_) => _AlbumSheet(initial: initial),
+    builder: (_) => _AlbumSheet(initial: initial, removeLabel: removeLabel),
   );
 }
 
@@ -19,9 +24,10 @@ final _albumNamesProvider = FutureProvider.autoDispose<List<String>>(
 );
 
 class _AlbumSheet extends ConsumerStatefulWidget {
-  const _AlbumSheet({this.initial});
+  const _AlbumSheet({this.initial, this.removeLabel});
 
   final String? initial;
+  final String? removeLabel;
 
   @override
   ConsumerState<_AlbumSheet> createState() => _AlbumSheetState();
@@ -127,7 +133,7 @@ class _AlbumSheetState extends ConsumerState<_AlbumSheet> {
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(''),
                   child: Text(
-                    l10n.albumRemove,
+                    widget.removeLabel ?? l10n.albumRemove,
                     style: TextStyle(color: palette.tertiaryLabel),
                   ),
                 ),
