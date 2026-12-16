@@ -1,6 +1,6 @@
 {
   "@@locale": "tr",
-  "appTitle": "SnapSweep",
+  "appTitle": "Seçki",
   "comingSoon": "Çok yakında",
   "backToHome": "Ana sayfaya dön",
   "retry": "Tekrar dene",
@@ -19,9 +19,9 @@
   "onboardingAllow": "Fotoğraflara erişim ver",
 
   "permissionTitle": "Fotoğraflarına erişim izni ver",
-  "permissionBody": "SnapSweep'in fotoğraflarını gösterebilmesi için galeri erişimi gerekiyor. Fotoğrafların telefonundan asla çıkmaz.",
+  "permissionBody": "Seçki'nin fotoğraflarını gösterebilmesi için galeri erişimi gerekiyor. Fotoğrafların telefonundan asla çıkmaz.",
   "permissionAllow": "Erişim ver",
-  "limitedAccessBody": "SnapSweep yalnızca seçtiğin fotoğrafları görebiliyor.",
+  "limitedAccessBody": "Seçki yalnızca seçtiğin fotoğrafları görebiliyor.",
   "limitedAccessAction": "Tümüne izin ver",
 
   "greetingMorning": "Günaydın",
@@ -66,7 +66,7 @@
   "settingsTitle": "Ayarlar",
   "settingsRestore": "Satın alımları geri yükle",
   "settingsPrivacy": "Gizlilik politikası",
-  "settingsRate": "SnapSweep'i puanla",
+  "settingsRate": "Seçki'yi puanla",
   "settingsContact": "Bize ulaş",
 
   "swipeCounter": "{current} / {total}",
@@ -107,7 +107,7 @@
   "categorySummary": "{count} öğe • {size}",
   "categoryLargeVideosSummary": "50 MB üstü {count} video • {size}",
   "swipeCategoryEmpty": "Burada temizlenecek bir şey yok",
-  "paywallTitle": "SnapSweep Pro",
+  "paywallTitle": "Seçki Pro",
   "paywallSubtitle": "Dilediğin kadar temizle. Her şey yine telefonunda kalır.",
   "paywallUnlimited": "Sınırsız temizlik",
   "paywallUnlimitedHint": "Günlük sınır yok",
@@ -146,7 +146,7 @@
   "compressAction": "{count} videoyu sıkıştır",
   "compressRunning": "{total} videodan {current}. sıkıştırılıyor",
   "compressStop": "Bu videodan sonra dur",
-  "compressKeepOpen": "Bitene kadar SnapSweep'i açık tut.",
+  "compressKeepOpen": "Bitene kadar Seçki'yi açık tut.",
   "compressNotSmaller": "Zaten küçük",
   "compressFailed": "Sıkıştırılamadı",
   "compressDoneTitle": "{count} video sıkıştırıldı",

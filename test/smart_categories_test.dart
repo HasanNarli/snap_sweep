@@ -39,7 +39,7 @@ void main() {
     await openHome(tester, premium: false);
     await tester.tap(find.text('Screenshots'));
     await tester.pumpAndSettle();
-    expect(find.text('SnapSweep Pro'), findsOneWidget);
+    expect(find.text('Seçki Pro'), findsOneWidget);
   });
 
   testWidgets('premium opens the whole category', (tester) async {

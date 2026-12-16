@@ -88,6 +88,6 @@ void main() {
     expect(find.textContaining('Watch'), findsNothing);
     await tester.tap(find.text('Go unlimited with Pro'));
     await tester.pumpAndSettle();
-    expect(find.text('SnapSweep Pro'), findsOneWidget);
+    expect(find.text('Seçki Pro'), findsOneWidget);
   });
 }

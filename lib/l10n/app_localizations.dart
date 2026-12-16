@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'SnapSweep'**
+  /// **'Seçki'**
   String get appTitle;
 
   /// No description provided for @comingSoon.
@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @permissionBody.
   ///
   /// In en, this message translates to:
-  /// **'SnapSweep needs gallery access to show your photos. They never leave your phone.'**
+  /// **'Seçki needs gallery access to show your photos. They never leave your phone.'**
   String get permissionBody;
 
   /// No description provided for @permissionAllow.
@@ -215,7 +215,7 @@ abstract class AppLocalizations {
   /// No description provided for @limitedAccessBody.
   ///
   /// In en, this message translates to:
-  /// **'SnapSweep can only see the photos you selected.'**
+  /// **'Seçki can only see the photos you selected.'**
   String get limitedAccessBody;
 
   /// No description provided for @limitedAccessAction.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsRate.
   ///
   /// In en, this message translates to:
-  /// **'Rate SnapSweep'**
+  /// **'Rate Seçki'**
   String get settingsRate;
 
   /// No description provided for @settingsContact.
@@ -689,7 +689,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
-  /// **'SnapSweep Pro'**
+  /// **'Seçki Pro'**
   String get paywallTitle;
 
   /// No description provided for @paywallSubtitle.
@@ -923,7 +923,7 @@ abstract class AppLocalizations {
   /// No description provided for @compressKeepOpen.
   ///
   /// In en, this message translates to:
-  /// **'Keep SnapSweep open until it finishes.'**
+  /// **'Keep Seçki open until it finishes.'**
   String get compressKeepOpen;
 
   /// No description provided for @compressNotSmaller.

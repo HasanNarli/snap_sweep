@@ -10,7 +10,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'SnapSweep';
+  String get appTitle => 'Seçki';
 
   @override
   String get comingSoon => 'Çok yakında';
@@ -65,14 +65,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get permissionBody =>
-      'SnapSweep\'in fotoğraflarını gösterebilmesi için galeri erişimi gerekiyor. Fotoğrafların telefonundan asla çıkmaz.';
+      'Seçki\'nin fotoğraflarını gösterebilmesi için galeri erişimi gerekiyor. Fotoğrafların telefonundan asla çıkmaz.';
 
   @override
   String get permissionAllow => 'Erişim ver';
 
   @override
   String get limitedAccessBody =>
-      'SnapSweep yalnızca seçtiğin fotoğrafları görebiliyor.';
+      'Seçki yalnızca seçtiğin fotoğrafları görebiliyor.';
 
   @override
   String get limitedAccessAction => 'Tümüne izin ver';
@@ -208,7 +208,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPrivacy => 'Gizlilik politikası';
 
   @override
-  String get settingsRate => 'SnapSweep\'i puanla';
+  String get settingsRate => 'Seçki\'yi puanla';
 
   @override
   String get settingsContact => 'Bize ulaş';
@@ -353,7 +353,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get swipeCategoryEmpty => 'Burada temizlenecek bir şey yok';
 
   @override
-  String get paywallTitle => 'SnapSweep Pro';
+  String get paywallTitle => 'Seçki Pro';
 
   @override
   String get paywallSubtitle =>
@@ -490,7 +490,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get compressStop => 'Bu videodan sonra dur';
 
   @override
-  String get compressKeepOpen => 'Bitene kadar SnapSweep\'i açık tut.';
+  String get compressKeepOpen => 'Bitene kadar Seçki\'yi açık tut.';
 
   @override
   String get compressNotSmaller => 'Zaten küçük';

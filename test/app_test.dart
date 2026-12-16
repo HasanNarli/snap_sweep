@@ -52,7 +52,7 @@ void main() {
 
     expect(find.text('Start cleaning'), findsOneWidget);
     expect(
-      find.text('SnapSweep can only see the photos you selected.'),
+      find.text('Seçki can only see the photos you selected.'),
       findsOneWidget,
     );
   });

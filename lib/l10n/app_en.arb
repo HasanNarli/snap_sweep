@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "SnapSweep",
+  "appTitle": "Seçki",
   "comingSoon": "Coming soon",
   "backToHome": "Back to home",
   "retry": "Try again",
@@ -19,9 +19,9 @@
   "onboardingAllow": "Allow Photo Access",
 
   "permissionTitle": "Allow access to your photos",
-  "permissionBody": "SnapSweep needs gallery access to show your photos. They never leave your phone.",
+  "permissionBody": "Seçki needs gallery access to show your photos. They never leave your phone.",
   "permissionAllow": "Allow access",
-  "limitedAccessBody": "SnapSweep can only see the photos you selected.",
+  "limitedAccessBody": "Seçki can only see the photos you selected.",
   "limitedAccessAction": "Allow all",
 
   "greetingMorning": "Good morning",
@@ -98,7 +98,7 @@
   "settingsTitle": "Settings",
   "settingsRestore": "Restore purchases",
   "settingsPrivacy": "Privacy policy",
-  "settingsRate": "Rate SnapSweep",
+  "settingsRate": "Rate Seçki",
   "settingsContact": "Contact us",
 
   "swipeCounter": "{current} of {total}",
@@ -198,7 +198,7 @@
     }
   },
   "swipeCategoryEmpty": "Nothing to clean here",
-  "paywallTitle": "SnapSweep Pro",
+  "paywallTitle": "Seçki Pro",
   "paywallSubtitle": "Clean as much as you like. Everything still stays on your phone.",
   "paywallUnlimited": "Unlimited cleaning",
   "paywallUnlimitedHint": "No daily limit",
@@ -278,7 +278,7 @@
     }
   },
   "compressStop": "Stop after this video",
-  "compressKeepOpen": "Keep SnapSweep open until it finishes.",
+  "compressKeepOpen": "Keep Seçki open until it finishes.",
   "compressNotSmaller": "Already compact",
   "compressFailed": "Couldn't compress",
   "compressDoneTitle": "{count, plural, =1{1 video compressed} other{{count} videos compressed}}",

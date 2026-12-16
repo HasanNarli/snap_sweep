@@ -14,7 +14,7 @@ void main() {
     for (final row in [
       'Restore purchases',
       'Privacy policy',
-      'Rate SnapSweep',
+      'Rate Seçki',
       'Contact us',
     ]) {
       expect(find.text(row), findsOneWidget);

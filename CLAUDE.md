@@ -1,4 +1,6 @@
-﻿# SnapSweep
+﻿# Seçki
+
+App name **Seçki** (store name "Seçki: Galeri Temizle"), renamed from SnapSweep in Dec 2026. Code identifiers keep the old ASCII name on purpose: repo `snap_sweep`, bundle/package `com.hasannarli.snapsweep`, `SnapSweepApp`, channel `snapsweep/media`, product ids `snapsweep_pro_*`. Only user-facing text says Seçki.
 
 Tinder-style photo gallery cleaner (Flutter, Android + iOS).
 Repo: https://github.com/HasanNarli/snap_sweep

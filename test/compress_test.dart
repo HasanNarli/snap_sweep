@@ -126,7 +126,7 @@ void main() {
   testWidgets('free users see the paywall first', (tester) async {
     await openHome(tester, galleryWithVideos(), premium: false);
     await openCompress(tester);
-    expect(find.text('SnapSweep Pro'), findsOneWidget);
+    expect(find.text('Seçki Pro'), findsOneWidget);
   });
 
   testWidgets('hidden where the device cannot compress', (tester) async {

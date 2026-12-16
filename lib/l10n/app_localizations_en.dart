@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'SnapSweep';
+  String get appTitle => 'Seçki';
 
   @override
   String get comingSoon => 'Coming soon';
@@ -64,14 +64,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get permissionBody =>
-      'SnapSweep needs gallery access to show your photos. They never leave your phone.';
+      'Seçki needs gallery access to show your photos. They never leave your phone.';
 
   @override
   String get permissionAllow => 'Allow access';
 
   @override
-  String get limitedAccessBody =>
-      'SnapSweep can only see the photos you selected.';
+  String get limitedAccessBody => 'Seçki can only see the photos you selected.';
 
   @override
   String get limitedAccessAction => 'Allow all';
@@ -213,7 +212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrivacy => 'Privacy policy';
 
   @override
-  String get settingsRate => 'Rate SnapSweep';
+  String get settingsRate => 'Rate Seçki';
 
   @override
   String get settingsContact => 'Contact us';
@@ -389,7 +388,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get swipeCategoryEmpty => 'Nothing to clean here';
 
   @override
-  String get paywallTitle => 'SnapSweep Pro';
+  String get paywallTitle => 'Seçki Pro';
 
   @override
   String get paywallSubtitle =>
@@ -562,7 +561,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get compressStop => 'Stop after this video';
 
   @override
-  String get compressKeepOpen => 'Keep SnapSweep open until it finishes.';
+  String get compressKeepOpen => 'Keep Seçki open until it finishes.';
 
   @override
   String get compressNotSmaller => 'Already compact';

@@ -2,14 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "SnapSweep (env/local.json)",
+      "name": "Seçki (env/local.json)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
       "args": ["--dart-define-from-file=env/local.json"]
     },
     {
-      "name": "SnapSweep (profile, env/local.json)",
+      "name": "Seçki (profile, env/local.json)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
@@ -17,7 +17,7 @@
       "args": ["--dart-define-from-file=env/local.json"]
     },
     {
-      "name": "SnapSweep (no env)",
+      "name": "Seçki (no env)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart"

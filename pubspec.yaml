@@ -1,5 +1,5 @@
 name: snap_sweep
-description: "SnapSweep - swipe to clean up your photo gallery."
+description: "Seçki - swipe to clean up your photo gallery."
 publish_to: 'none'
 
 version: 1.0.0+4

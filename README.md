@@ -1,10 +1,12 @@
-# SnapSweep
+# Seçki
+
+<sub>Formerly SnapSweep; the repository and code identifiers keep that name.</sub>
 
 [![CI](https://github.com/HasanNarli/snap_sweep/actions/workflows/ci.yml/badge.svg)](https://github.com/HasanNarli/snap_sweep/actions/workflows/ci.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-3.47+-02569B?logo=flutter)
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-lightgrey)
 
-**Swipe to clean up your photo gallery.** SnapSweep shows you random photos from your gallery one at a time: swipe left to delete, right to keep. When the session ends, you review everything you marked and delete it in one go, and the app shows how much space you freed.
+**Swipe to clean up your photo gallery.** Seçki shows you random photos from your gallery one at a time: swipe left to delete, right to keep. When the session ends, you review everything you marked and delete it in one go, and the app shows how much space you freed.
 
 Your photos never leave your phone. There is no server, no upload and no ads; everything happens on the device.
 
@@ -24,7 +26,7 @@ Your photos never leave your phone. There is no server, no upload and no ads; ev
 - **Review and batch delete.** A grid of marked photos with per-photo sizes, select or deselect all, then a single system confirmation deletes them.
 - **Freed space and stats.** See how much space each session freed, plus totals on the home screen.
 - **Daily sessions.** Free users get 20 random photos per day; the quota resets at local midnight and undo refunds a swipe.
-- **SnapSweep Pro.** Yearly or lifetime purchase: unlimited swipes and smart categories (screenshots, large videos, screen recordings, date range).
+- **Seçki Pro.** Yearly or lifetime purchase: unlimited swipes and smart categories (screenshots, large videos, screen recordings, date range).
 - **No ads, for anyone.** No ad SDKs, analytics or tracking.
 - **Proper permission handling.** Full, limited (iOS "selected photos", Android 14 partial access) and denied states each have their own flow.
 - **Turkish and English** from day one, with light and dark themes that follow the system.

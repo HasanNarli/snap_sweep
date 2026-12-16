@@ -159,7 +159,7 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    // Keeps the original's date; falls back to Movies/SnapSweep when the
+    // Keeps the original's date; falls back to Movies/Seçki when the
     // original's folder isn't writable (e.g. WhatsApp's).
     private fun saveBeside(input: Uri, file: File): Long? {
         var name = "video"
@@ -182,7 +182,7 @@ class MainActivity : FlutterActivity() {
                 folder = cursor.getString(2)
             }
         }
-        val fallback = Environment.DIRECTORY_MOVIES + "/SnapSweep/"
+        val fallback = Environment.DIRECTORY_MOVIES + "/Seçki/"
         for (path in listOfNotNull(folder, fallback).distinct()) {
             val uri = insertVideo(file, "${name}_compressed.mp4", path, dateTaken) ?: continue
             return ContentUris.parseId(uri)

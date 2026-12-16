@@ -22,7 +22,7 @@ Links used below:
 
 | Field | TR | EN |
 |---|---|---|
-| Name (30) | SnapSweep: Galeri Temizle | SnapSweep: Photo Cleaner |
+| Name (30) | Seçki: Galeri Temizle | Seçki: Photo Cleaner |
 | Subtitle (30) | Kaydır, sil, yer aç | Swipe to free up space |
 | Primary category | Fotoğraf ve Video | Photo & Video |
 | Secondary category | Araçlar | Utilities |
@@ -43,13 +43,13 @@ Promotional text (170, can be changed without a new release):
 
 What's new (1.0):
 
-- TR: SnapSweep'in ilk sürümü. Keyifli temizlikler!
-- EN: The first release of SnapSweep. Happy cleaning!
+- TR: Seçki'nin ilk sürümü. Keyifli temizlikler!
+- EN: The first release of Seçki. Happy cleaning!
 
 ### Description (TR)
 
 ```
-Galerin dolup taştı ama hangi fotoğrafı sileceğine karar vermek yorucu mu? SnapSweep fotoğraflarını tek tek önüne getirir: sola kaydır sil, sağa kaydır tut. Birkaç dakikada telefonunda yer açarsın.
+Galerin dolup taştı ama hangi fotoğrafı sileceğine karar vermek yorucu mu? Seçki fotoğraflarını tek tek önüne getirir: sola kaydır sil, sağa kaydır tut. Birkaç dakikada telefonunda yer açarsın.
 
 NASIL ÇALIŞIR
 • Kaydır: Galerinden rastgele seçilen fotoğraflar kart kart gelir. Sola kaydır sil, sağa kaydır tut. Yanlış mı kaydırdın? Tek dokunuşla geri al.
@@ -79,7 +79,7 @@ Gizlilik Politikası: https://hasannarli.github.io/snap_sweep/privacy.html
 ### Description (EN)
 
 ```
-Is your gallery overflowing, but deciding what to delete feels like a chore? SnapSweep shows you your photos one at a time: swipe left to delete, right to keep. Free up space in minutes.
+Is your gallery overflowing, but deciding what to delete feels like a chore? Seçki shows you your photos one at a time: swipe left to delete, right to keep. Free up space in minutes.
 
 HOW IT WORKS
 • Swipe: Random photos from your gallery come up as cards. Left to delete, right to keep. Swiped the wrong way? Undo with one tap.
@@ -112,9 +112,9 @@ Privacy Policy: https://hasannarli.github.io/snap_sweep/privacy.html
 |---|---|---|
 | Type | Auto-renewable subscription | Non-consumable |
 | Product ID (suggested) | `snapsweep_pro_yearly` | `snapsweep_pro_lifetime` |
-| Subscription group | SnapSweep Pro | – |
-| Display name TR (30) | SnapSweep Pro Yıllık | SnapSweep Pro Ömür Boyu |
-| Display name EN (30) | SnapSweep Pro Yearly | SnapSweep Pro Lifetime |
+| Subscription group | Seçki Pro | – |
+| Display name TR (30) | Seçki Pro Yıllık | Seçki Pro Ömür Boyu |
+| Display name EN (30) | Seçki Pro Yearly | Seçki Pro Lifetime |
 | Description TR (45) | Sınırsız temizlik ve akıllı kategoriler | Bir kez öde, Pro hep senin olsun |
 | Description EN (45) | Unlimited cleaning and smart categories | Pay once, keep Pro forever |
 
@@ -142,7 +142,7 @@ Answer "None" to every content question. Result: 4+.
 ### App Review notes
 
 ```
-SnapSweep helps users delete unwanted photos. It needs photo library access to show photos and delete the ones the user marks. Nothing is uploaded; there is no server, no login and no ads.
+Seçki helps users delete unwanted photos. It needs photo library access to show photos and delete the ones the user marks. Nothing is uploaded; there is no server, no login and no ads.
 
 How to test:
 1. Allow photo access on the first screen.
@@ -160,7 +160,7 @@ Export compliance: already answered in `Info.plist` (`ITSAppUsesNonExemptEncrypt
 
 | Field | TR | EN |
 |---|---|---|
-| App name (30) | SnapSweep: Galeri Temizle | SnapSweep: Photo Cleaner |
+| App name (30) | Seçki: Galeri Temizle | Seçki: Photo Cleaner |
 | Short description (80) | Fotoğraflarını kaydırarak temizle, telefonunda yer aç. Reklam yok. | Swipe through your photos, delete the clutter, free up space. No ads. |
 | Full description (4000) | TR description above, replacing "Apple hesabından" with "Google Play hesabından" and "App Store hesap ayarlarından" with "Google Play hesap ayarlarından" | EN description above, replacing "Apple account" with "Google Play account" and "App Store account settings" with "Google Play account settings" |
 | Category | Fotoğrafçılık | Photography |
@@ -183,7 +183,7 @@ Export compliance: already answered in `Info.plist` (`ITSAppUsesNonExemptEncrypt
 
 ### App access: reviewer instructions
 
-Instruction name: `SnapSweep Pro features` (Play allows 500 characters)
+Instruction name: `Seçki Pro features` (Play allows 500 characters)
 
 ```
 No login needed. Everything is free except Pro. Free: 20 photos/day. Tap "Start cleaning", swipe left to mark for deletion, right to keep, then "Finish" to review and delete (Android asks to confirm). Pro, bought via Google Play Billing (yearly or lifetime), removes the daily limit and unlocks smart categories (Screenshots, Large videos, Screen recordings, Date range). Open it from "Upgrade" on home or by tapping a category. "Restore purchases" is in Settings (top-right icon).
@@ -214,5 +214,5 @@ Play asks apps that request `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` why they
 need broad access. Suggested answer:
 
 ```
-SnapSweep is a photo gallery cleaner. Its core purpose is to show the user's photos and videos one by one so the user can decide which to keep and which to delete, then delete the chosen items in bulk. It also groups screenshots, large videos and screen recordings across the whole library so they can be cleaned. This requires reading and deleting media across the entire library, which the system photo picker cannot do. All processing happens on the device; nothing is uploaded.
+Seçki is a photo gallery cleaner. Its core purpose is to show the user's photos and videos one by one so the user can decide which to keep and which to delete, then delete the chosen items in bulk. It also groups screenshots, large videos and screen recordings across the whole library so they can be cleaned. This requires reading and deleting media across the entire library, which the system photo picker cannot do. All processing happens on the device; nothing is uploaded.
 ```

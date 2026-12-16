@@ -38,7 +38,7 @@ void main() {
 
   testWidgets('shows both plans with store prices', (tester) async {
     await openPaywall(tester);
-    expect(find.text('SnapSweep Pro'), findsOneWidget);
+    expect(find.text('Seçki Pro'), findsOneWidget);
     expect(find.text('Terms of Use'), findsOneWidget);
     expect(find.text('Privacy policy'), findsOneWidget);
     expect(find.text('₺499,99'), findsOneWidget);
@@ -77,7 +77,7 @@ void main() {
     await openPaywall(tester, purchases: store);
     await tapVisible(tester, 'Continue');
 
-    expect(find.text('SnapSweep Pro'), findsOneWidget);
+    expect(find.text('Seçki Pro'), findsOneWidget);
     expect(
       find.text("The purchase didn't go through. Please try again."),
       findsNothing,

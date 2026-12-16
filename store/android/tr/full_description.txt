@@ -1,4 +1,4 @@
-Galerin dolup taştı ama hangi fotoğrafı sileceğine karar vermek yorucu mu? SnapSweep fotoğraflarını tek tek önüne getirir: sola kaydır sil, sağa kaydır tut. Birkaç dakikada telefonunda yer açarsın.
+Galerin dolup taştı ama hangi fotoğrafı sileceğine karar vermek yorucu mu? Seçki fotoğraflarını tek tek önüne getirir: sola kaydır sil, sağa kaydır tut. Birkaç dakikada telefonunda yer açarsın.
 
 NASIL ÇALIŞIR
 • Kaydır: Galerinden rastgele seçilen fotoğraflar kart kart gelir. Sola kaydır sil, sağa kaydır tut. Yanlış mı kaydırdın? Tek dokunuşla geri al.

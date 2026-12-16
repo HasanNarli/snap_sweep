@@ -125,7 +125,7 @@ def feature_graphic(lang: str) -> Image.Image:
     icon = rounded(Image.open(ICON).resize((220, 220), Image.LANCZOS), 50)
     canvas.paste(icon, (96, (height - 220) // 2), icon)
     draw = ImageDraw.Draw(canvas)
-    draw.text((370, 168), "SnapSweep", font=font("Bold", 76), fill=LABEL)
+    draw.text((370, 168), "Seçki", font=font("Bold", 76), fill=LABEL)
     draw.text((372, 268), FEATURE[lang], font=font("Regular", 36), fill=SECONDARY)
     return canvas
 
