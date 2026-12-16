@@ -7,10 +7,12 @@ import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/extensions/context_x.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/widgets/grouped_section.dart';
+import '../../shared/widgets/photo_thumbnail.dart';
 import '../../shared/widgets/round_icon_button.dart';
 import '../filters/media_filter_labels.dart';
 import '../gallery/gallery_photo.dart';
@@ -270,12 +272,23 @@ class _SwipeBody extends ConsumerWidget {
                       notifier.undo();
                       return true;
                     },
-                    cardBuilder: (context, index, dragX, dragY) => PhotoCard(
-                      photo: session.photos[index],
-                      dragPercent: dragX,
-                      verticalPercent: dragY,
-                      favoriteEnabled: favorites,
-                    ),
+                    cardBuilder: (context, index, dragX, dragY) {
+                      // Warm the card after the back one so it is ready when it moves up.
+                      if (index + 2 < count) {
+                        preloadThumbnail(
+                          ref,
+                          session.photos[index + 2].id,
+                          AppConfig.cardThumbnailSize,
+                        );
+                      }
+                      return PhotoCard(
+                        key: ValueKey(session.photos[index].id),
+                        photo: session.photos[index],
+                        dragPercent: dragX,
+                        verticalPercent: dragY,
+                        favoriteEnabled: favorites,
+                      );
+                    },
                   ),
                 ),
               ),
